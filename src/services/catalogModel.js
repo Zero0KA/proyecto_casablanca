@@ -17,7 +17,7 @@ function place(row, preview) {
   if (!Array.isArray(row.categorias)) fail()
   return { id: id(row.atractivo_id), name: name(row.nombre, preview), description: text(row.descripcion), image: text(row.imagen_principal), imageAlt: text(row.imagen_texto_alternativo), coordinates: coordinates(row), categories: unique(row.categorias.map(item => category(item, preview)), 'id'), state: preview ? text(row.estado) : 'publicado' }
 }
-function route(row, preview) {
+function route(row, preview, locations = []) {
   const routeId = id(row.ruta_id)
   if (!Array.isArray(row.paradas)) fail()
   const stops = unique(row.paradas.map(item => {
@@ -35,6 +35,8 @@ function route(row, preview) {
   return { id: routeId, key: routeId, databaseId: routeId, source: 'api', name: name(row.nombre, preview), description: text(row.descripcion), image: text(row.imagen_principal), imageAlt: text(row.imagen_texto_alternativo), minutes: minutes ?? null, state: preview ? text(row.estado) : 'publicado', illustrated,
     stops: stops.map(stop => {
       const template = routeId === historicDatabaseRouteId && historicRoute.stops.find(item => item.key === historicStopBindings[stop.id])
+      const meta = locations.find(item => item.parada_id === stop.id)
+      if (stop.coordinates && meta) stop.coordinates = { ...stop.coordinates, accuracy:meta.precision === 'referencia' ? 'approximate' : 'cartographic',reference:meta.referencia,source:meta.fuente }
       // Solo se heredan metadatos del dibujo; los textos, asociaciones y GPS vienen de BD.
       return { ...stop, symbol: template?.symbol || 'house', kind: template?.kind || 'Parada del recorrido', ...(illustrated ? { position: { ...template.position } } : {}) }
     }),
@@ -43,7 +45,7 @@ function route(row, preview) {
 }
 export function normalizeCatalog(payload, preview = false) {
   if (!payload || payload.vista_previa !== preview || !Array.isArray(payload.atractivos) || !Array.isArray(payload.rutas) || !Array.isArray(payload.categorias)) fail()
-  return { places: unique(payload.atractivos.map(row => place(row, preview)), 'id'), routes: unique(payload.rutas.map(row => route(row, preview)), 'id'), categories: unique(payload.categorias.map(row => category(row, preview)), 'id'), preview }
+  return { places: unique(payload.atractivos.map(row => place(row, preview)), 'id'), routes: unique(payload.rutas.map(row => route(row, preview, payload.experiencias?.ubicaciones || [])), 'id'), categories: unique(payload.categorias.map(row => category(row, preview)), 'id'), preview, experiences:payload.experiencias || { visitas:[],servicios:[],eventos:[],ubicaciones:[] } }
 }
 function canonical(value, aliases) { return typeof value === 'string' && UUID.test(value) ? value.toLowerCase() : typeof value === 'string' && Object.hasOwn(aliases, value) ? aliases[value] : null }
 export const canonicalAttractionId = value => canonical(value, attractionAliases)

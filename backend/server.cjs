@@ -35,6 +35,7 @@ const { crearRouterCatalogo } = require('./catalogo.cjs');
 app.use('/api', crearRouterCatalogo(pool));
 const { crearRouterTurismo } = require('./turismo.cjs');
 app.use('/api', crearRouterTurismo(pool));
+app.use('/api', require('./experiencias.cjs').crearRouterExperiencias(pool));
 const { crearRouterContenidos } = require('./contenidos.cjs');
 app.use('/api/admin', crearRouterContenidos(pool));
 // El CRUD ahora usa la sesión de la persona, sin recurrir al token fijo.
@@ -50,7 +51,7 @@ app.use('/api', crearRouterRegistro(pool));
 app.get('/api/salud', async (_req, res) => {
   try {
     await pool.query('SELECT 1');
-    return res.json({ conectado: true, servicio: 'casablanca-api', version: '2026-11-19' });
+    return res.json({ conectado: true, servicio: 'casablanca-api', version: '2026-11-30' });
   } catch {
     return res.status(503).json({ conectado: false, servicio: 'casablanca-api' });
   }

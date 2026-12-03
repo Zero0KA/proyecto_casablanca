@@ -1,0 +1,20 @@
+{
+  "fecha": "2026-11-30",
+  "tipo": "Revisión mediante navegador sobre BD de prueba aislada",
+  "casos": [
+    "Ficha del museo y cuatro temas de autoguía visibles",
+    "Cambio de idioma del contenido y conservación de navegación",
+    "Casco de doce paradas con selección contextual y precisión diferenciada",
+    "Mapa ilustrado conservado y teselas geográficas cargadas",
+    "Edición del museo y guardado de información de visita en el mismo formulario",
+    "Edición y guardado de evento existente",
+    "Menú, navegación y ficha del museo revisados en un marco de390px",
+    "La cuenta turista no muestra Administración y la URL administrativa dirige a su cuenta"
+  ],
+  "limites": [
+    "Las sesiones de interfaz se aprovisionaron mediante el proxy exclusivo de QA; el login real se verificó por API",
+    "El navegador no ofreció reproducción de voz funcional; se verificó el mensaje y permanencia del texto",
+    "La vista estrecha no equivale a una prueba en un teléfono físico",
+    "El aplicador gráfico Windows no se ejecutó en Linux; se analizó la sintaxis PowerShell y se probó su motor Node"
+  ]
+}

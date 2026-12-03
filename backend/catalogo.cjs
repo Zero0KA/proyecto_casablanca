@@ -28,6 +28,7 @@ async function consultar(pool, task) {
 }
 
 async function leerCatalogo(client, lang = 'es', token = null) {
+  const experiencias = (await client.query('SELECT public.leer_experiencias($1::text) AS datos',[token])).rows[0].datos;
   if (token) {
     // La BD comprueba el rol en cada función administrativa, también al previsualizar.
     const places = await client.query('SELECT * FROM public.admin_listar_atractivos($1::text,$2::text)', [token, lang]);
@@ -39,12 +40,12 @@ async function leerCatalogo(client, lang = 'es', token = null) {
     for (const route of routes.rows) {
       route.paradas = (await client.query('SELECT * FROM public.admin_listar_ruta_paradas($1::text,$2::uuid,$3::text)', [token, route.ruta_id, lang])).rows;
     }
-    return { atractivos: places.rows, rutas: routes.rows, categorias: categories.rows, vista_previa: true };
+    return { atractivos: places.rows, rutas: routes.rows, categorias: categories.rows, experiencias, vista_previa: true };
   }
   const places = await leerAtractivosPublicados(client, lang);
   const routes = await leerRutasPublicadas(client, lang);
   const categories = await client.query('SELECT * FROM public.listar_categorias_activas($1::text)', [lang]);
-  return { atractivos: places, rutas: routes, categorias: categories.rows, vista_previa: false };
+  return { atractivos: places, rutas: routes, categorias: categories.rows, experiencias, vista_previa: false };
 }
 
 async function leerAtractivosPublicados(client, lang = 'es') {

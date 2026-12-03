@@ -7,6 +7,7 @@ let pendiente = null
 const memoria = new Map()
 
 function local() {
+  if (import.meta.env.DEV) return true
   return ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
 }
 

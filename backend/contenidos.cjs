@@ -2,7 +2,7 @@
 const express = require('express');
 const { exigirCookie } = require('./sesiones.cjs');
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const allowedImages = new Set(['images/museo.jpg', 'images/plaza.jpg', 'images/parroquia.jpg', 'images/biblioteca.jpg', 'images/centroCultural.jpg', 'images/teatro.png', 'maps/casco-historico.svg']);
+const allowedImages = new Set(['images/vinedos.svg','images/museo.jpg', 'images/plaza.jpg', 'images/parroquia.jpg', 'images/biblioteca.jpg', 'images/centroCultural.jpg', 'images/teatro.png', 'maps/casco-historico.svg']);
 function bad(message) { const error = new Error(message); error.code = 'VALIDATION'; throw error; }
 function object(value, allowed) {
   if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(key => !allowed.includes(key))) bad('El formulario contiene campos no admitidos.');
@@ -36,9 +36,9 @@ function image(value) {
   bad('Selecciona una imagen existente o una referencia HTTPS.');
 }
 function validateContent(body, kind) {
-  const fields = ['traducciones','imagen_principal'];
+  const fields = ['traducciones','imagen_principal', ...(kind === 'atractivo' ? ['visita'] : [])];
   if (kind === 'ruta') fields.push('duracion_estimada_minutos');
-  else fields.push('latitud','longitud', ...(kind === 'parada' ? ['atractivo_id','orden'] : ['categoria_ids']));
+  else fields.push('latitud','longitud', ...(kind === 'parada' ? ['atractivo_id','orden','ubicacion_precision','ubicacion_referencia','ubicacion_fuente'] : ['categoria_ids']));
   object(body, fields);
   const result = { translations: translations(body.traducciones), image: image(body.imagen_principal) };
   if (kind === 'ruta') {
@@ -56,7 +56,13 @@ function validateContent(body, kind) {
     result.attractionId = body.atractivo_id == null || body.atractivo_id === '' ? null : identifier(body.atractivo_id);
     if (body.orden != null && (!Number.isInteger(body.orden) || body.orden < 1 || body.orden > 100000)) bad('El orden debe ser un entero positivo.');
     result.order = body.orden;
+    if (body.ubicacion_precision != null) {
+      if (!['cartografica','referencia'].includes(body.ubicacion_precision)) bad('La precisión de ubicación no es válida.');
+      result.locationMeta = { precision:body.ubicacion_precision,reference:text(body.ubicacion_referencia || '',400,'la referencia',false) || '',source:body.ubicacion_fuente || '' };
+      if (result.locationMeta.source) { try { const u=new URL(result.locationMeta.source); if (u.protocol !== 'https:' || u.username || u.password) bad('La fuente de ubicación debe utilizar HTTPS.'); } catch { bad('La fuente de ubicación debe utilizar HTTPS.'); } }
+    }
   }
+  if (kind === 'atractivo' && body.visita) result.visit = require('./experiencias.cjs').validateExperience('visitas',body.visita);
   return result;
 }
 
@@ -64,8 +70,9 @@ function crearRouterContenidos(pool) {
   const router = express.Router(); router.use(exigirCookie);
   function failure(res, error) {
     console.error('Administración de contenido:', error.code || 'sin código');
-    const status = error.code === '42501' ? 403 : error.code === 'P0002' ? 404 : ['23503','23505','23514','55000','55P03','40P01'].includes(error.code) ? 409 : ['VALIDATION','22023','22001','23502','22P02'].includes(error.code) ? 400 : 503;
-    const message = error.code === 'VALIDATION' ? error.message : error.code === '42501' ? 'Se requiere una sesión administrativa válida.' : error.code === 'P0002' ? 'El registro ya no existe.' : error.code === '23503' ? 'El registro no existe o tiene asociaciones que impiden esta operación.' : error.code === '23505' ? 'Hay un registro o una posición repetida. Recarga la lista.' : ['55P03','40P01'].includes(error.code) ? 'Otro cambio está en curso. Recarga e intenta nuevamente.' : error.code === '55000' ? 'Retira el contenido antes de eliminarlo. Si una ruta tiene historial, utiliza Archivar.' : error.code === '23514' ? 'La operación no cumple las reglas de publicación o conservación de recorridos. Revisa imágenes, idiomas, orden y asociaciones.' : status === 400 ? 'Revisa los campos del formulario.' : 'No se pudo completar la operación. Intenta nuevamente.';
+    const status = error.code === '42501' ? 403 : error.code === 'P0002' ? 404 : ['23503','23505','23514','55000','55P03','40P01'].includes(error.code) ? 409 : ['VALIDATION','EXPERIENCE_VALIDATION','22023','22001','23502','22P02'].includes(error.code) ? 400 : 503;
+    const specific = require('./errores-contenido.cjs').mensajeContenido(error);
+    const message = specific || (['VALIDATION','EXPERIENCE_VALIDATION'].includes(error.code) ? error.message : error.code === '42501' ? 'Se requiere una sesión administrativa válida.' : error.code === 'P0002' ? 'El registro ya no existe.' : error.code === '23503' ? 'El registro no existe o tiene asociaciones que impiden esta operación.' : error.code === '23505' ? 'Hay un registro o una posición repetida. Recarga la lista.' : ['55P03','40P01'].includes(error.code) ? 'Otro cambio está en curso. Recarga e intenta nuevamente.' : error.code === '55000' ? 'Retira el contenido antes de eliminarlo. Si una ruta tiene historial, utiliza Archivar.' : error.code === '23514' ? 'La operación no cumple las reglas de publicación o conservación de recorridos. Revisa imágenes, idiomas, orden y asociaciones.' : status === 400 ? 'Revisa los campos del formulario.' : 'No se pudo completar la operación. Intenta nuevamente.');
     return res.status(status).json({ mensaje: message });
   }
   async function transaction(req, res, task, status = 200) {
@@ -87,7 +94,9 @@ function crearRouterContenidos(pool) {
     const en = await client.query(`SELECT * FROM public.${functionName}(${signature},'en'::text)`, args);
     const key = kind === 'atractivo' ? 'atractivo_id' : kind === 'ruta' ? 'ruta_id' : 'parada_id';
     const english = new Map(en.rows.map(row => [row[key],row]));
-    return es.rows.map(row => ({ ...row, traducciones: { es: { nombre: row.nombre || '', descripcion: row.descripcion || '', imagen_texto_alternativo: row.imagen_texto_alternativo || '' }, en: { nombre: english.get(row[key])?.nombre || '', descripcion: english.get(row[key])?.descripcion || '', imagen_texto_alternativo: english.get(row[key])?.imagen_texto_alternativo || '' } } }));
+    let locations=[];
+    if (kind === 'parada') locations=(await client.query('SELECT public.leer_experiencias($1::text) AS datos',[token])).rows[0].datos.ubicaciones;
+    return es.rows.map(row => ({ ubicacion_precision:locations.find(v=>v.parada_id===row[key])?.precision || 'cartografica',ubicacion_referencia:locations.find(v=>v.parada_id===row[key])?.referencia || '',ubicacion_fuente:locations.find(v=>v.parada_id===row[key])?.fuente || '', ...row, traducciones: { es: { nombre: row.nombre || '', descripcion: row.descripcion || '', imagen_texto_alternativo: row.imagen_texto_alternativo || '' }, en: { nombre: english.get(row[key])?.nombre || '', descripcion: english.get(row[key])?.descripcion || '', imagen_texto_alternativo: english.get(row[key])?.imagen_texto_alternativo || '' } } }));
   }
   async function saveTranslations(client, token, kind, id, values) {
     const fn = kind === 'atractivo' ? 'admin_guardar_atractivo_traduccion' : kind === 'ruta' ? 'admin_guardar_ruta_traduccion' : 'admin_guardar_parada_traduccion';
@@ -98,6 +107,8 @@ function crearRouterContenidos(pool) {
     // El listado conserva también las asociaciones de categorías de cada ficha.
     const categories = await client.query("SELECT * FROM public.admin_listar_categorias_atractivo($1::text,'es'::text)",[token]);
     for (const row of rows) { const assigned = await client.query("SELECT * FROM public.admin_listar_categorias_atractivo_asignadas($1::text,$2::uuid,'es'::text)",[token,row.atractivo_id]); row.categoria_ids = assigned.rows.map(item => item.categoria_id); }
+    const info = (await client.query('SELECT public.leer_experiencias($1::text) AS datos',[token])).rows[0].datos;
+    for (const row of rows) { const visit=info.visitas.find(v => v.atractivo_id === row.atractivo_id); if (visit) { const { atractivo_id: _id,actualizado_en: _ts,...data }=visit; row.visita=data; } }
     return { atractivos: rows, categorias: categories.rows };
   }));
   router.get('/rutas', (req,res) => transaction(req,res,async(client,token) => ({ rutas: await list(client,token,'ruta') })));
@@ -119,6 +130,7 @@ function crearRouterContenidos(pool) {
         for (const cat of before.filter(cat => !data.categories.includes(cat))) await client.query('SELECT public.admin_quitar_categoria_atractivo($1::text,$2::uuid,$3::uuid)',[token,id,cat]);
         for (const cat of data.categories.filter(cat => !before.includes(cat))) await client.query('SELECT public.admin_asignar_categoria_atractivo($1::text,$2::uuid,$3::uuid)',[token,id,cat]);
       }
+      if (data.visit) await client.query("SELECT public.admin_guardar_experiencia($1::text,'visitas'::text,$2::uuid,$3::jsonb)",[token,id,JSON.stringify(data.visit)]);
       return { id, guardado: true };
     },creating ? 201 : 200));
     router.patch(`/${plural}/:id/estado`, (req,res) => transaction(req,res,async(client,token) => {
@@ -141,6 +153,7 @@ function crearRouterContenidos(pool) {
       const created = await client.query('SELECT public.admin_crear_ruta_parada($1::text,$2::uuid,$3::integer,$4::uuid,$5::text,$6::double precision,$7::double precision) AS id',[token,routeId,Math.max(0,...stops.map(stop => stop.orden)) + 1,data.attractionId,data.image,data.lon,data.lat]); id = created.rows[0].id;
     } else await client.query('SELECT public.admin_actualizar_ruta_parada($1::text,$2::uuid,$3::uuid,$4::text,$5::double precision,$6::double precision)',[token,id,data.attractionId,data.image,data.lon,data.lat]);
     await saveTranslations(client,token,'parada',id,data.translations);
+    if (data.locationMeta) await client.query('SELECT public.admin_guardar_referencia_parada($1::text,$2::uuid,$3::text,$4::text,$5::text)',[token,id,data.locationMeta.precision,data.locationMeta.reference,data.locationMeta.source]);
     if (data.order != null) {
       const order = stops.map(stop => stop.parada_id).filter(item => item !== id);
       if (data.order > order.length + 1) bad('La posición excede la cantidad de paradas.');

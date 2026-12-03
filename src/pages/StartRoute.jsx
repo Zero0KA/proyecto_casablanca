@@ -1,12 +1,15 @@
 import { useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { apiFetch, publicImage, useSession } from '../components/SessionContext'
+import Narration from '../components/Narration'
+import { useLanguage } from '../hooks/useLanguage'
 import CatalogStatus, { PreviewNotice } from '../components/CatalogStatus'
 import { useCatalog } from '../hooks/useCatalog'
 import { canonicalRouteId, routeMapUrl, withPreview } from '../services/catalogModel.js'
 import './CatalogRoute.css'
 
 export default function StartRoute({ start = false }) {
+  const [language] = useLanguage()
   const { id } = useParams(), { usuario } = useSession()
   const state = useCatalog()
   const route = state.catalog?.routes.find(item => item.id === canonicalRouteId(id))
@@ -25,9 +28,9 @@ export default function StartRoute({ start = false }) {
     <Link className="home-link" to={withPreview('/routes', state.preview)}>Volver a rutas</Link>
     <PreviewNotice preview={state.preview} /><CatalogStatus {...state} />
     {state.catalog && !route && <><h1>Ruta no disponible</h1><p>El recorrido solicitado no está disponible para consulta.</p></>}
-    {route && <><header className="page-heading"><p className="page-eyebrow">{start ? 'Prepara tu recorrido' : 'RECORRIDO'}</p><h1>{route.name}</h1><p className="page-intro catalog-description">{route.description}</p><p>{route.minutes != null && <>{route.minutes} minutos estimados · </>}{route.stops.length} {route.stops.length === 1 ? 'parada' : 'paradas'}</p></header>
+    {route && <><header className="page-heading"><p className="page-eyebrow">{start ? 'Inicio del recorrido' : 'RECORRIDO'}</p><h1>{route.name}</h1><p className="page-intro catalog-description">{route.description}</p><p>{route.minutes != null && <>{route.minutes} minutos estimados · </>}{route.stops.length} {route.stops.length === 1 ? 'parada' : 'paradas'}</p></header>
       <div className="catalog-route-actions"><Link className="btn btn-outline" to={routeMapUrl(route.id, state.preview)}>Abrir mapa del recorrido</Link>{state.preview ? <Link className="btn btn-outline" to={`/admin/rutas/${route.id}/paradas`}>Editar paradas</Link> : !start && <Link className="btn btn-primary" to={`/routes/${route.id}/start`}>{usuario ? 'Iniciar recorrido' : 'Iniciar sesión para recorrer'}</Link>}</div>
-      <h2>Paradas del recorrido</h2>
+      <Narration showSafety key={`${route.id}:${language}`} language={language} text={route.description} identity={route.id}/><h2>Paradas del recorrido</h2>
       {!route.stops.length && <p>Esta ruta todavía no tiene paradas.</p>}
       <ol className="catalog-itinerary">{route.stops.map(stop => {
         const linkedPlace = state.catalog.places.find(place => place.id === stop.attractionId)

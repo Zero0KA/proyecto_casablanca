@@ -55,3 +55,9 @@ dist/
 tests/resultado-api.json
 tests/resultado-catalogo.json
 .respaldo-catalogo/
+
+# Respaldo y resultados de la actualización integral
+respaldo_actualizacion_integral/
+tests/resultado-actualizacion.json
+tests/resultado-migracion.json
+tests/resultado-instalacion.json

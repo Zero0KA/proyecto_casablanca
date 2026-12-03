@@ -1,0 +1,639 @@
+{
+  "investigated_on": "2026-11-30",
+  "scope": "Contenido patrimonial bilingüe y coordenadas de Casco Histórico; referencias cartográficas con validación pendiente de acceso en terreno.",
+  "sources": {
+    "archivo_fundacion": {
+      "url": "https://www.archivonacional.gob.cl/fundacion-de-casablanca",
+      "title": "Archivo Nacional: Fundación de Casablanca",
+      "ref": "turn682155682view3",
+      "verified": [
+        "Fundación el 23 de octubre de 1753",
+        "Trazado en cuadrícula",
+        "Camino por cuesta Zapata finalizado en1795"
+      ],
+      "limit": "La historia vial colonial no demuestra que El Control fuera el inicio exacto del primer pavimento hacia Santiago."
+    },
+    "placa_control": {
+      "url": "https://plazawaddington.cl/un-obelisco-y-la-politica/",
+      "title": "Héctor Vásquez: Un obelisco y la política",
+      "ref": "turn505979706view2",
+      "verified": [
+        "Fotografía e inscripción del obelisco de Casablanca que conmemora el camino Valparaíso–Casablanca durante el gobierno de Ibáñez en1930"
+      ],
+      "limit": "Fuente de observación patrimonial; la inscripción no prueba la afirmación ampliada de primer pavimento de toda la conexión Santiago–Valparaíso."
+    },
+    "historia_municipal": {
+      "url": "https://municipalidadcasablanca.cl/index.php?Itemid=117&id=4&option=com_content&view=article",
+      "title": "Municipalidad de Casablanca: Historia",
+      "ref": "turn505979706view0",
+      "verified": [
+        "Entrega de sitios de futura población obrera, sector actual Plaza Bicentenario,14mayo1953",
+        "Primera Compañía fundada22abril1949 tras incendio CineTeatroLux",
+        "Familia Galaz se instala enCasablanca; negocio LaCampana,Portales341"
+      ],
+      "limit": "Sitio da nacimiento deGalaz enPalmillaSanFernando, enconflicto con reseñasBND que lo sitúan enCasablanca. El dato de negocio familiar no prueba domicilio de la casa del folleto. No usar birthplace deGalaz en texto público."
+    },
+    "acta_bicentenario": {
+      "url": "https://ftptransp.municipalidadcasablanca.cl/Concejo%20Municipal/Actas/ACTAS%202007/ACTAS%20PDF/ACTA_628.pdf",
+      "title": "Acta628 del ConcejoMunicipal,2enero2007",
+      "ref": "turn850389872search6",
+      "verified": [
+        "PlazaBicentenario ubicada encalleChacabuco"
+      ],
+      "limit": "No entrega coordenada de acceso ni polígono; solo confirma el sector."
+    },
+    "bcn_jorge": {
+      "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Jorge_Montt_%C3%81lvarez",
+      "title": "Biblioteca del Congreso Nacional: Jorge Montt Álvarez",
+      "ref": "turn505979706view3",
+      "verified": [
+        "Nacido enCasablanca",
+        "Presidente26diciembre1891–18septiembre1896",
+        "Carrera naval y director deArmada"
+      ],
+      "limit": "La biografía no identifica la casa del circuito ni coordenadas. Diferencia1845/1846 entre catálogos: texto no necesita año de nacimiento."
+    },
+    "bnd_galaz": {
+      "url": "https://www.bibliotecanacionaldigital.gob.cl/colecciones/BND/00/RC/RC0031858.pdf",
+      "title": "Alfonso Cangas: El poeta Alejandro Galaz, un hijo predilecto de Casablanca, ElMercurio5marzo1989, BND",
+      "ref": "turn571943410view0",
+      "verified": [
+        "Vida escolar enEscuelaParroquial",
+        "Reunionesliterariascon Rafael yValentínCangas enalmacénSantaElena",
+        "Memoria local del poeta"
+      ],
+      "limit": "Artículo histórico de autor identificado; relatos se atribuyen alautor cuando corresponda. No prueba dirección deCasaGalaz ni etimologíaChapito."
+    },
+    "bnd_galaz_obra": {
+      "url": "https://www.bibliotecanacionaldigital.gob.cl/colecciones/BND/00/RC/RC0021656.pdf",
+      "title": "Ateli-er literario43, Poesía de Valparaíso, AlejandroGalaz1905–1938, julio1995, BND",
+      "ref": "turn159756683view1",
+      "verified": [
+        "1905–1938",
+        "Romance de infancia",
+        "Molino",
+        "Antología Trompo de siete colores publicada1983"
+      ],
+      "limit": "No se reproduce poesía; títulos y breve contexto. Lugar de nacimiento omitido por discrepancia de fuentes."
+    },
+    "ejercito_julio": {
+      "url": "https://www.ejercito.cl/descargas/mobile/MTQ5",
+      "title": "Departamento deHistoriaMilitar, Cuaderno9(2013), Infancia yjuventud enlasFuerzasArmadas,pp129–168",
+      "ref": "turn159756683view0",
+      "verified": [
+        "JulioMonttSalamanca1861–1882",
+        "Subteniente ycombatiente deLaConcepción",
+        "Su hermano gemelo César",
+        "La fuente sitúa nacimiento enValparaíso"
+      ],
+      "limit": "No identifica vivienda deCasablanca. No publicar nacimientoCasablanca como si fuese consenso ni identificar casaPortales181 sin evidencia."
+    },
+    "bomberos_monolito": {
+      "url": "https://municipalidadcasablanca.cl/index.php?Itemid=109&catid=8&id=1640%3Amunicipalidad-de-casablanca-instala-monolito-en-conmemoracion-de-los-76-anos-de-la-primera-compania-de-bomberos&option=com_content&view=article",
+      "title": "Municipalidad: Monolito por76años dePrimeraCompañía,11junio2025",
+      "ref": "turn751857850view3",
+      "verified": [
+        "Fundación22abril1949",
+        "Antiguo cuartel enMaipú frenteaPlazaArmas por60años",
+        "Monumento enPlazaArmas recuerdaa19fundadores"
+      ],
+      "limit": "No se sustituye por el actual cuartel deChapito. La noticiapermite localizar un frente de plaza, no coordenada exacta del antiguo edificio."
+    },
+    "guia_museo": {
+      "url": "https://municipalidadcasablanca.cl/index.php?Itemid=372&download=116%3Amaterial-complementario-exposicion-permanente-museo-docente&id=27%3Amuseo-municipal&option=com_phocadownload&view=category",
+      "title": "Museo deCasablanca: Guía complementaria exposiciónpermanente",
+      "ref": "turn617057323search9",
+      "verified": [
+        "Texto completo leído desde espejo ZEM del mismo PDF de32.499.621bytes.",
+        "Página23: incendio del TeatroLux en1947; fundación PrimeraCompañía22abril1949.",
+        "Página14: edificio actual de iglesia construido después del terremoto1906.",
+        "Salas:1geología/paleontología;2pueblosoriginarios;3llegadaespañoles;4fundaciónytránsito;5vidacampesina;6espiritualidad;9educación;10prensaybomberos;11biogeografía.",
+        "Páginas18–20: personajes locales Montt,Galaz,Hurtado,Gordon,ElsaCarrera."
+      ],
+      "limit": "La guía es anterior a2026: no usar sus cifras de población ni estado operativo como actuales. Contiene errores de geología ycoordenadasgenerales que no se trasladan a laplataforma. La lectura completa no autoriza reproducir sus textos o imágenes sin licencia.",
+      "mirror_url": "https://www.zem.cl/704/articles-129930_archivo_01.pdf",
+      "local_read": "/workspace/scratch/a52e9d000bad/work/actualizacion-integral-20261130/fuentes/guia-museo-zem.pdf"
+    },
+    "calca": {
+      "url": "https://www.calca.cl/historia/",
+      "title": "CALCA: Historia de la Cooperativa Agrícola yLechera deCasablanca",
+      "ref": "turn404075142view0",
+      "verified": [
+        "Formalización25abril1944",
+        "22agricultores fundadores",
+        "Casa matrizPortales90"
+      ],
+      "limit": "No trasladar fechas de laorganización a fecha deconstrucción del inmueble. InventarioMINVU indicaPortales92; no invalidar diferencia de numeración."
+    },
+    "minvu": {
+      "url": "https://www.patrimoniourbano.gob.cl/inmuebles-y-zonas-patrimoniales/",
+      "title": "MINVU PatrimonioUrbano: inventario ICH Casablanca",
+      "ref": "turn533725334view1",
+      "verified": [
+        "Iglesia ycasa parroquial esquinaConstitución/Portales",
+        "EdificioMunicipal Constitución111",
+        "CooperativaAgrícolayLechera Portales92",
+        "CasaDiegoPortales181"
+      ],
+      "limit": "Información recopilada2017, no avala ubicación de casasMontt/Galaz; declaraciónpatrimonial debe distinguirse de simple parada turística."
+    },
+    "parroquia": {
+      "url": "https://biblioredes.gob.cl/bibliotecas/casablanca/contenidos-locales",
+      "title": "BibliotecaPúblicaCasablanca/BiblioRedes: ParroquiaSantaBárbara",
+      "ref": "turn404075142view1",
+      "verified": [
+        "Parroquia erigida28mayo1680",
+        "Matrimonio ManuelMontt/RosarioMontt30mayo1839",
+        "Campanario1939,reloj1940"
+      ],
+      "limit": "La institución parroquial es anterior alaactualconstrucción. No confundir antigüedadparroquia confecha del edificio actual."
+    },
+    "centro_cultural": {
+      "url": "https://municipalidadcasablanca.cl/index.php?Itemid=101&catid=12&id=37%3Acentro-cultural&option=com_content&view=article",
+      "title": "Municipalidad deCasablanca: CentroCultural",
+      "ref": "turn682155682view0",
+      "verified": [
+        "Portales02",
+        "Apertura1993",
+        "Ampliaciones2003y2007",
+        "Conjuntointegra biblioteca,museo,talleres,exposicionesyteatro"
+      ],
+      "limit": "No usar personal/cargos ni antiguos horarios como si estuviesen confirmados2026; horario operativo se administra y revisa separadamente."
+    },
+    "museo_actual": {
+      "url": "https://www.registromuseoschile.cl/663/w3-article-118500.html",
+      "title": "RegistroMuseosChile: MuseoArqueológicoyAntropológicoCasablanca, actualizado22enero2026",
+      "ref": "turn533725334view0",
+      "verified": [
+        "Portales02",
+        "Exposicionesarqueología,paleontología,historia/historianatural yarchivo",
+        "Bato,Aconcagua eInca",
+        "Abierto1995",
+        "Lunesaviernes08:30–14:00y15:00–17:30",
+        "Gratuito",
+        "Bañosyrutasaccesibles declaradosenregistro"
+      ],
+      "limit": "Cierres/horariospuntuales puedenvariar. Teléfono de lafichapareceincompleto yno se copia. Elregistroanterior50609 tiene horarioantiguo distinto."
+    },
+    "teatro": {
+      "url": "https://municipalidadcasablanca.cl/index.php?Itemid=101&catid=12&id=36%3Ateatro-municipal&option=com_content&view=article",
+      "title": "Municipalidad: TeatroMunicipal",
+      "ref": "turn682155682view1",
+      "verified": [
+        "Portales02",
+        "Artesescénicas, formación,ciclosyencuentros",
+        "Acceso depende decalendariodeactividades"
+      ],
+      "limit": "No copiar cartelera recurrente deesta fichaantigua comoedicionesfuturasconfirmadas."
+    },
+    "biblioteca": {
+      "url": "https://www.biblioredes.gob.cl/bibliotecas/casablanca/noticias/cuenta-cuentos",
+      "title": "BiblioRedes: BibliotecaAlejandroGalaz, programa delectura,2009",
+      "ref": "turn361849357search0",
+      "verified": [
+        "BibliotecaAlejandroGalaz",
+        "Fomentolector ysala infantil"
+      ],
+      "limit": "No publicarsesiones/horarios2009comoactuales."
+    },
+    "directorio_turismo": {
+      "url": "https://municipalidadcasablanca.cl/phocadownload/Turismo/Turismo_Casablanca_2023.pdf",
+      "title": "Municipalidad: TurismoCasablanca2023",
+      "ref": "turn751857850view1",
+      "verified": [
+        "TiendaDonLaloenlistadoturismourbano",
+        "CentroCultural,Museo yserviciosgastronómicos"
+      ],
+      "limit": "No copiardatospersonalesdecontactoninegocioscomoabiertosahorasincomprobación. No fechafundacióndeDonLalo."
+    },
+    "osm": {
+      "url": "https://www.openstreetmap.org/api/0.6/map?bbox=-71.415,-33.326,-71.400,-33.316",
+      "title": "OpenStreetMap, cartografíacentroCasablanca, descarga30noviembre2026",
+      "verified": [
+        "OSM11596399847Control",
+        "2626982612Cooperativa",
+        "2630721529DonLalo",
+        "27654834PlazaArmas",
+        "282697152Municipalidad",
+        "132380618Parroquia",
+        "1233828224CentroCultural",
+        "2627007133Museo",
+        "2627007921Teatro",
+        "12463976001Biblioteca"
+      ],
+      "limit": "Referenciacartográfica, nolevantamientoGPSen terreno. Centroidesdeedificios/parquesnosonnecesariamentesuentrada. Atribuir©colaboradoresOpenStreetMap/ODbL. Cincoidentidadespendientesnoaparecenetiquetadas."
+    },
+    "folleto_casco": {
+      "title": "Folleto fotografiado Ruta Casco Histórico de Casablanca, 12 paradas",
+      "type": "provided_reference_images",
+      "url": null,
+      "verified": [
+        "Nombres y orden de las doce paradas",
+        "Referencias de cruces y tramos dibujados junto a cada hito"
+      ],
+      "limit": "Ilustración sin escala; no demuestra acceso exacto ni permite convertir píxeles directamente en GPS. Las referencias de sector se cruzan con calles reales de OSM."
+    }
+  },
+  "historic_stops": [
+    {
+      "key": "el_control",
+      "id": "c8fdc6d6-3131-532b-a94c-f2d47f3d6908",
+      "order": 1,
+      "name": "El Control",
+      "description_es": "El obelisco recuerda el camino entre Valparaíso y Casablanca y conserva una inscripción fechada en 1930. Este hito abre el circuito histórico y permite reconocer la importancia del tránsito entre el puerto y el valle.",
+      "description_en": "The obelisk commemorates the road between Valparaíso and Casablanca and bears an inscription dated 1930. This landmark opens the historic circuit and recalls the importance of travel between the port and the valley.",
+      "latitude": -33.3170602,
+      "longitude": -71.4088361,
+      "coordinate_quality": "cartographic",
+      "osm_element": "node/11596399847",
+      "source_keys": [
+        "placa_control",
+        "archivo_fundacion",
+        "osm"
+      ],
+      "access_note_es": "La consulta exterior respeta los accesos y usos del inmueble.",
+      "access_note_en": "Exterior viewing respects the building’s access conditions and current use.",
+      "coordinate_radius_m": null,
+      "reference_es": "Referencia cartográfica del lugar; el punto no representa necesariamente la puerta de acceso.",
+      "reference_en": "Cartographic reference for the place; the point does not necessarily represent its entrance."
+    },
+    {
+      "key": "plaza_bicentenario",
+      "id": "c55c39c9-498f-54a0-9d60-77dc44987103",
+      "order": 2,
+      "name": "Plaza Bicentenario",
+      "description_es": "La plaza forma parte del sector histórico de calle Chacabuco. Su entorno recuerda el crecimiento del barrio obrero, cuyos sitios comenzaron a entregarse a familias de Casablanca en 1953.",
+      "description_en": "The square belongs to the historic Chacabuco Street area. Its surroundings recall the growth of the working-class neighbourhood, where plots began to be allocated to Casablanca families in 1953.",
+      "latitude": -33.3181471,
+      "longitude": -71.4050377,
+      "coordinate_quality": "approximate",
+      "osm_element": null,
+      "source_keys": [
+        "historia_municipal",
+        "acta_bicentenario",
+        "folleto_casco",
+        "osm"
+      ],
+      "access_note_es": "La consulta exterior respeta los accesos y usos del inmueble.",
+      "access_note_en": "Exterior viewing respects the building’s access conditions and current use.",
+      "coordinate_radius_m": 100,
+      "reference_es": "Cruce de Chacabuco y Chapito; referencia del sector de la plaza, sin acceso preciso confirmado.",
+      "reference_en": "Chacabuco and Chapito junction; a reference for the square’s area, with no confirmed precise entrance.",
+      "verified_building_coordinates": null,
+      "anchor_osm_elements": [
+        "node/308431160"
+      ],
+      "coordinate_method": "Punto de referencia de cruce o tramo real de calle; coincidencia del sector dibujado en el folleto con la cartografía OSM. Radio orientativo de representación, no medición de exactitud ni acceso verificado."
+    },
+    {
+      "key": "casa_jorge_montt",
+      "id": "03a56ada-b600-5767-8e6c-f623e353cbb7",
+      "order": 3,
+      "name": "Casa Presidente Jorge Montt",
+      "description_es": "Esta parada recuerda a Jorge Montt Álvarez, nacido en Casablanca y presidente de Chile entre 1891 y 1896. Su trayectoria naval y política vincula la memoria de la comuna con la historia nacional.",
+      "description_en": "This stop recalls Jorge Montt Álvarez, born in Casablanca and president of Chile from 1891 to 1896. His naval and political career links the town’s memory with Chilean national history.",
+      "latitude": -33.3195319,
+      "longitude": -71.4065159,
+      "coordinate_quality": "approximate",
+      "osm_element": null,
+      "source_keys": [
+        "bcn_jorge",
+        "folleto_casco",
+        "osm"
+      ],
+      "access_note_es": "La consulta exterior respeta los accesos y usos del inmueble.",
+      "access_note_en": "Exterior viewing respects the building’s access conditions and current use.",
+      "coordinate_radius_m": 100,
+      "reference_es": "Cruce de Chacabuco con Yungay y Roberto Loyola; referencia del sector indicado en el folleto.",
+      "reference_en": "Chacabuco junction with Yungay and Roberto Loyola; a reference for the area shown in the leaflet.",
+      "verified_building_coordinates": null,
+      "anchor_osm_elements": [
+        "node/308431044"
+      ],
+      "coordinate_method": "Punto de referencia de cruce o tramo real de calle; coincidencia del sector dibujado en el folleto con la cartografía OSM. Radio orientativo de representación, no medición de exactitud ni acceso verificado."
+    },
+    {
+      "key": "casa_alejandro_galaz",
+      "id": "31986bdd-b821-5eeb-af44-58ed6186c187",
+      "order": 4,
+      "name": "Casa Poeta Alejandro Galaz",
+      "description_es": "La parada evoca a Alejandro Galaz Jiménez (1905–1938), poeta estrechamente ligado a Casablanca. Su obra transforma escenas de la infancia y del paisaje cotidiano en poesía; entre sus títulos se encuentra Romance de infancia.",
+      "description_en": "This stop recalls Alejandro Galaz Jiménez (1905–1938), a poet closely associated with Casablanca. His work turns childhood scenes and everyday landscapes into poetry; his writings include Romance de infancia.",
+      "latitude": -33.32145155,
+      "longitude": -71.4076343,
+      "coordinate_quality": "approximate",
+      "osm_element": null,
+      "source_keys": [
+        "bnd_galaz",
+        "bnd_galaz_obra",
+        "folleto_casco",
+        "osm"
+      ],
+      "access_note_es": "La consulta exterior respeta los accesos y usos del inmueble.",
+      "access_note_en": "Exterior viewing respects the building’s access conditions and current use.",
+      "coordinate_radius_m": 100,
+      "reference_es": "Tramo de Chacabuco entre avenida Diego Portales y Maipú; referencia representativa, sin puerta del inmueble confirmada.",
+      "reference_en": "Chacabuco Street between Diego Portales Avenue and Maipú; a representative reference, with no confirmed building entrance.",
+      "verified_building_coordinates": null,
+      "anchor_osm_elements": [
+        "node/303734724",
+        "node/303735592"
+      ],
+      "coordinate_method": "Punto de referencia de cruce o tramo real de calle; coincidencia del sector dibujado en el folleto con la cartografía OSM. Radio orientativo de representación, no medición de exactitud ni acceso verificado."
+    },
+    {
+      "key": "almacen_don_lalo",
+      "id": "cb6fd8be-d278-5cab-8ef7-3869344e848c",
+      "order": 5,
+      "name": "Almacén Don Lalo",
+      "description_es": "Este comercio de calle Chacabuco aparece en el directorio turístico de Casablanca como Tienda Don Lalo. La parada acerca el circuito a la vida comercial del centro y a sus almacenes tradicionales.",
+      "description_en": "This Chacabuco Street shop appears in Casablanca’s tourism directory as Tienda Don Lalo. The stop connects the circuit with the town centre’s commercial life and traditional neighbourhood shops.",
+      "latitude": -33.321789,
+      "longitude": -71.4076913,
+      "coordinate_quality": "cartographic",
+      "osm_element": "node/2630721529",
+      "source_keys": [
+        "directorio_turismo",
+        "osm"
+      ],
+      "access_note_es": "La consulta exterior respeta los accesos y usos del inmueble.",
+      "access_note_en": "Exterior viewing respects the building’s access conditions and current use.",
+      "coordinate_radius_m": null,
+      "reference_es": "Referencia cartográfica del lugar; el punto no representa necesariamente la puerta de acceso.",
+      "reference_en": "Cartographic reference for the place; the point does not necessarily represent its entrance."
+    },
+    {
+      "key": "casa_julio_montt",
+      "id": "55eaf218-cecf-5708-9554-ea49309a951b",
+      "order": 6,
+      "name": "Casa Julio Montt Salamanca",
+      "description_es": "Esta parada recuerda a Julio Montt Salamanca (1861–1882), subteniente que participó en el combate de La Concepción durante la Guerra del Pacífico. Su memoria también está presente en la plaza y en el nombre de la Primera Compañía de Bomberos.",
+      "description_en": "This stop recalls Julio Montt Salamanca (1861–1882), a second lieutenant who fought at La Concepción during the War of the Pacific. His memory is also present in the square and in the name of the First Fire Company.",
+      "latitude": -33.32173425,
+      "longitude": -71.4083533,
+      "coordinate_quality": "approximate",
+      "osm_element": null,
+      "source_keys": [
+        "ejercito_julio",
+        "folleto_casco",
+        "osm"
+      ],
+      "access_note_es": "La consulta exterior respeta los accesos y usos del inmueble.",
+      "access_note_en": "Exterior viewing respects the building’s access conditions and current use.",
+      "coordinate_radius_m": 100,
+      "reference_es": "Tramo de avenida Diego Portales entre Chacabuco y Membrillar; referencia del sector histórico, sin inmueble preciso confirmado.",
+      "reference_en": "Diego Portales Avenue between Chacabuco and Membrillar; a reference for the historic area, with no confirmed precise building.",
+      "verified_building_coordinates": null,
+      "anchor_osm_elements": [
+        "node/303734724",
+        "node/303734723"
+      ],
+      "coordinate_method": "Punto de referencia de cruce o tramo real de calle; coincidencia del sector dibujado en el folleto con la cartografía OSM. Radio orientativo de representación, no medición de exactitud ni acceso verificado."
+    },
+    {
+      "key": "cooperativa_agricola",
+      "id": "5615524f-c114-57ff-8435-798413a6475a",
+      "order": 7,
+      "name": "Cooperativa Agrícola",
+      "description_es": "La Cooperativa Agrícola y Lechera de Casablanca fue constituida en 1944 por 22 agricultores. Su presencia en avenida Portales recuerda la actividad productiva del valle y la colaboración entre sus habitantes.",
+      "description_en": "The Casablanca Agricultural and Dairy Cooperative was established in 1944 by 22 farmers. Its presence on Portales Avenue recalls the valley’s productive life and cooperation among its residents.",
+      "latitude": -33.321371,
+      "longitude": -71.4097634,
+      "coordinate_quality": "cartographic",
+      "osm_element": "node/2626982612",
+      "source_keys": [
+        "calca",
+        "minvu",
+        "osm"
+      ],
+      "access_note_es": "La consulta exterior respeta los accesos y usos del inmueble.",
+      "access_note_en": "Exterior viewing respects the building’s access conditions and current use.",
+      "coordinate_radius_m": null,
+      "reference_es": "Referencia cartográfica del lugar; el punto no representa necesariamente la puerta de acceso.",
+      "reference_en": "Cartographic reference for the place; the point does not necessarily represent its entrance."
+    },
+    {
+      "key": "plaza_armas",
+      "id": "8b027a01-40a8-5418-85d1-700c9a6cc3bb",
+      "order": 8,
+      "name": "Plaza de Armas",
+      "description_es": "La plaza articula el centro de Casablanca, villa fundada en 1753 con un trazado en cuadrícula. A su alrededor se relacionan la parroquia, el edificio municipal y el conjunto cultural; sus senderos y monumentos concentran la memoria cívica local.",
+      "description_en": "The square anchors central Casablanca, founded in 1753 with a grid street plan. The parish church, town hall and cultural complex stand nearby, while its paths and monuments bring together the town’s civic memory.",
+      "latitude": -33.32052365,
+      "longitude": -71.41010835,
+      "coordinate_quality": "cartographic",
+      "osm_element": "way/27654834",
+      "source_keys": [
+        "archivo_fundacion",
+        "osm"
+      ],
+      "access_note_es": "La consulta exterior respeta los accesos y usos del inmueble.",
+      "access_note_en": "Exterior viewing respects the building’s access conditions and current use.",
+      "coordinate_radius_m": null,
+      "reference_es": "Referencia cartográfica del lugar; el punto no representa necesariamente la puerta de acceso.",
+      "reference_en": "Cartographic reference for the place; the point does not necessarily represent its entrance."
+    },
+    {
+      "key": "bomberos",
+      "id": "68f27757-6989-5f34-97f2-759ed97c18b5",
+      "order": 9,
+      "name": "1.ª Compañía de Bomberos",
+      "description_es": "La Primera Compañía Julio Montt Salamanca fue fundada el 22 de abril de 1949, tras el incendio del Cine y Teatro Lux de 1947. La parada recuerda el antiguo cuartel de calle Maipú, frente a la Plaza de Armas, y el servicio voluntario de sus integrantes.",
+      "description_en": "The Julio Montt Salamanca First Fire Company was founded on 22 April 1949, following the 1947 Cine y Teatro Lux fire. This stop recalls its former Maipú Street station, facing the main square, and its members’ voluntary service.",
+      "latitude": -33.3202179,
+      "longitude": -71.409838,
+      "coordinate_quality": "approximate",
+      "osm_element": null,
+      "source_keys": [
+        "bomberos_monolito",
+        "historia_municipal",
+        "folleto_casco",
+        "osm",
+        "guia_museo"
+      ],
+      "access_note_es": "La consulta exterior respeta los accesos y usos del inmueble.",
+      "access_note_en": "Exterior viewing respects the building’s access conditions and current use.",
+      "coordinate_radius_m": 100,
+      "reference_es": "Frente de calle Maipú junto a la Plaza de Armas, entre Constitución y Óscar Bonilla; referencia del antiguo cuartel.",
+      "reference_en": "Maipú Street frontage beside the main square, between Constitución and Óscar Bonilla; a reference for the former station.",
+      "verified_building_coordinates": null,
+      "anchor_osm_elements": [
+        "node/303735594",
+        "node/303735019"
+      ],
+      "coordinate_method": "Punto de referencia de cruce o tramo real de calle; coincidencia del sector dibujado en el folleto con la cartografía OSM. Radio orientativo de representación, no medición de exactitud ni acceso verificado."
+    },
+    {
+      "key": "municipalidad",
+      "id": "f1dcc275-90a2-5957-9732-0adcae88b022",
+      "order": 10,
+      "name": "Municipalidad de Casablanca",
+      "description_es": "El edificio municipal de avenida Constitución 111 integra el conjunto cívico que rodea la Plaza de Armas. Reconocido en el inventario de conservación histórica, permite observar la continuidad entre patrimonio arquitectónico y administración local.",
+      "description_en": "The town hall at 111 Constitución Avenue forms part of the civic ensemble around the main square. Listed in the historic conservation inventory, it connects architectural heritage with local government.",
+      "latitude": -33.3197300133,
+      "longitude": -71.4105246733,
+      "coordinate_quality": "cartographic",
+      "osm_element": "way/282697152",
+      "source_keys": [
+        "minvu",
+        "osm"
+      ],
+      "access_note_es": "La consulta exterior respeta los accesos y usos del inmueble.",
+      "access_note_en": "Exterior viewing respects the building’s access conditions and current use.",
+      "coordinate_radius_m": null,
+      "reference_es": "Referencia cartográfica del lugar; el punto no representa necesariamente la puerta de acceso.",
+      "reference_en": "Cartographic reference for the place; the point does not necessarily represent its entrance."
+    },
+    {
+      "key": "parroquia_santa_barbara",
+      "id": "3f52b10f-1aeb-5c7b-bc9b-cf6cd667a93a",
+      "order": 11,
+      "name": "Parroquia Santa Bárbara",
+      "description_es": "La parroquia fue erigida en 1680, antes de la fundación de Casablanca. El edificio actual corresponde a la reconstrucción posterior al terremoto de 1906. Su historia también conserva el matrimonio de Manuel Montt y Rosario Montt, celebrado en esta parroquia en 1839.",
+      "description_en": "The parish was established in 1680, before Casablanca was founded. The present building was reconstructed after the 1906 earthquake. Its history also records the marriage of Manuel Montt and Rosario Montt, celebrated in this parish in 1839.",
+      "latitude": -33.3204394615,
+      "longitude": -71.4108943538,
+      "coordinate_quality": "cartographic",
+      "osm_element": "way/132380618",
+      "source_keys": [
+        "parroquia",
+        "minvu",
+        "osm",
+        "guia_museo"
+      ],
+      "access_note_es": "La consulta exterior respeta los accesos y usos del inmueble.",
+      "access_note_en": "Exterior viewing respects the building’s access conditions and current use.",
+      "coordinate_radius_m": null,
+      "reference_es": "Referencia cartográfica del lugar; el punto no representa necesariamente la puerta de acceso.",
+      "reference_en": "Cartographic reference for the place; the point does not necessarily represent its entrance."
+    },
+    {
+      "key": "centro_cultural_museo",
+      "id": "cbef465b-5f47-5115-b70d-34a7d2b4c337",
+      "order": 12,
+      "name": "Centro Cultural y Museo",
+      "description_es": "El Centro Cultural abrió en 1993 junto a la Plaza de Armas. El conjunto reúne biblioteca, teatro, talleres y museo, donde la arqueología y la historia local permiten continuar el recorrido por la memoria del valle.",
+      "description_en": "The Cultural Centre opened beside the main square in 1993. The complex brings together a library, theatre, workshops and museum, where archaeology and local history continue the journey through the valley’s memory.",
+      "latitude": -33.3207206875,
+      "longitude": -71.41119225,
+      "coordinate_quality": "cartographic",
+      "osm_element": "way/1233828224",
+      "source_keys": [
+        "centro_cultural",
+        "museo_actual",
+        "osm"
+      ],
+      "access_note_es": "La consulta exterior respeta los accesos y usos del inmueble.",
+      "access_note_en": "Exterior viewing respects the building’s access conditions and current use.",
+      "coordinate_radius_m": null,
+      "reference_es": "Referencia cartográfica del lugar; el punto no representa necesariamente la puerta de acceso.",
+      "reference_en": "Cartographic reference for the place; the point does not necessarily represent its entrance."
+    }
+  ],
+  "additional_attractions": [
+    {
+      "key": "museo",
+      "id": "79e650f2-a038-5ac3-90b4-fe77e5a8fd6d",
+      "latitude": -33.3206622,
+      "longitude": -71.4112624,
+      "osm_element": "node/2627007133",
+      "source_keys": [
+        "museo_actual"
+      ],
+      "description_es": "El museo abrió en 1995 y conserva colecciones arqueológicas, paleontológicas e históricas del valle. Cerámicas, instrumentos y testimonios de las culturas Bato, Aconcagua e Inca relacionan la vida cotidiana con el paisaje y la memoria de Casablanca.",
+      "description_en": "Opened in 1995, the museum preserves the valley’s archaeological, palaeontological and historical collections. Ceramics, tools and traces of Bato, Aconcagua and Inca cultures connect everyday life with Casablanca’s landscape and memory."
+    },
+    {
+      "key": "biblioteca",
+      "id": "0836ef48-946b-5958-b4bc-76b3fa99d611",
+      "latitude": -33.32085,
+      "longitude": -71.4109738,
+      "osm_element": "node/12463976001",
+      "source_keys": [
+        "biblioteca",
+        "centro_cultural",
+        "bnd_galaz_obra"
+      ],
+      "description_es": "La Biblioteca Pública Alejandro Galaz Jiménez integra el conjunto cultural de avenida Portales. Su nombre homenajea al poeta ligado a Casablanca y sus servicios acercan la lectura, el conocimiento y la memoria local a la comunidad.",
+      "description_en": "The Alejandro Galaz Jiménez Public Library forms part of the Portales Avenue cultural complex. Its name honours the poet associated with Casablanca, while its services bring reading, knowledge and local memory to the community."
+    },
+    {
+      "key": "teatro",
+      "id": "59ef1d81-6c45-5bc5-a20e-0c0be94944d6",
+      "latitude": -33.3209783,
+      "longitude": -71.4110919,
+      "osm_element": "node/2627007921",
+      "source_keys": [
+        "teatro",
+        "osm"
+      ],
+      "description_es": "El Teatro Municipal forma parte del conjunto cultural de avenida Portales 02. Acoge artes escénicas, conciertos y actividades de formación; su programación relaciona la creación artística con la vida cultural de Casablanca. El acceso depende del calendario de actividades.",
+      "description_en": "The Municipal Theatre belongs to the cultural complex at 02 Portales Avenue. It hosts performing arts, concerts and educational activities, connecting artistic creation with Casablanca’s cultural life. Admission depends on the programme of events."
+    }
+  ],
+  "coordinate_limitations": [
+    {
+      "key": "plaza_bicentenario",
+      "finding": "Acta628 confirmaChacabuco yel folletoubicaelsector Chapito. OSM516612299contieneunparquesinnombreencercanías. Faltaevidenciaque vinculeese polígono conplazaBicentenario.",
+      "do_not_use_as_verified": [
+        -33.31808946,
+        -71.40424412
+      ]
+    },
+    {
+      "key": "casa_jorge_montt",
+      "finding": "BCN confirmafigura yvínculolocal; elfolletoubica unsectordeChacabuco/Yungay. No sedocumentó direcciónnúmero/puerta. CalleJorgeMontt deQuintay esotrolugar."
+    },
+    {
+      "key": "casa_alejandro_galaz",
+      "finding": "Portales341esdireccióndelnegociofamiliarLaCampanaenhistoriaMunicipal; no pruebalacasa identificadaenfolleto. No segeocodificael nombre delpoeta sobrecalleAlejandroGalaz."
+    },
+    {
+      "key": "casa_julio_montt",
+      "finding": "RelatohistóricosecundariositúaviviendaenPortales entreMembrill aryChacabuco; inventarioPortales181nocontienenombreMontt. No seestableceidentidad de inmueble a partir decoincidencia delsector."
+    },
+    {
+      "key": "bomberos",
+      "finding": "FuenteMunicipal2025confirmaantiguocuartel enMaipú frenteaPlazaArmas ymonolitoconmemorativo. CartografíasoloidentificaactualcuartelChapito(-33.3171506,-71.4068425), queno sustituye alhistórico."
+    },
+    {
+      "resolution": "Las cinco referencias de sector se recalcularon contra nodos viales OSM actuales. Los sectores quedan ubicados y diferenciados de ubicaciones de inmueble exactas. La visita o validación por Turismo sigue pendiente para fijar puertas y predios."
+    }
+  ],
+  "excluded_unverified_claims": [
+    {
+      "claim": "El farol es el inicio del primer pavimento entre Valparaíso y Santiago",
+      "status": "No corroborado con ese alcance; soloinscripcióncaminoValparaíso–Casablanca1930."
+    },
+    {
+      "claim": "Chapito deriva de trapitos de novios",
+      "status": "No corroborado; conservar como posibletradiciónoral pendiente deautor,fuente yvalidaciónlocal."
+    },
+    {
+      "claim": "Todas las puertas de esquina se hicieron por carretas",
+      "status": "No corroborado paraestos inmuebles; no publicarrelacióncausalgeneralizada."
+    },
+    {
+      "claim": "TeatroLux era el único entretenimiento deCasablanca",
+      "status": "No corroborado; las fuentes sustentancine yvida cultural, noexclusividad."
+    },
+    {
+      "claim": "Nacimiento deGalaz enCasablanca oenPalmilla",
+      "status": "Discrepanciaentre fuentes; seomite lugarexactode nacimiento."
+    },
+    {
+      "claim": "Nacimiento deJulioMontt enCasablanca",
+      "status": "FuenteEjército sitúanacimientoenValparaíso; texto usa memoria/Vínculolocal y evitaafirmacióncontradictoria."
+    }
+  ],
+  "content_constraints": [
+    "Tercera persona; sin referencias a autores de la plataforma ni interlocutores.",
+    "Texto original breve; sin copiar poemas ni extractos largos.",
+    "Se conserva el orden y los UUID del circuito.",
+    "Los horarios son información publicada porfuentes confecha; no implican abiertoahora ni eliminanavisosdecierre.",
+    "MuseoRMC118500eslaficha2026; RMC50609es anterior yofreceotrohorario.",
+    "Las cinco referencias nuevas tienen calidad approximate y radio orientativo100m. No se presentan como edificios verificados ni se usan para instrucciones puerta a puerta.",
+    "El atributo verified_building_coordinates permanece null en las cinco referencias de sector.",
+    "El radio100m es una decisión conservadora de visualización del sector, no una exactitud GPS medida."
+  ]
+}

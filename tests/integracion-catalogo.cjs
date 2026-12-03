@@ -29,7 +29,7 @@ withDatabase(async ({ pool, name, port, host, user, password }) => {
   const preview = () => request('GET', '/admin/vista-previa/catalogo', undefined, 200, 'admin');
   const updateBody = row => ({ traducciones: row.traducciones, imagen_principal: row.imagen_principal, ...(row.ruta_id ? { duracion_estimada_minutos: 45 } : { latitud: row.latitud, longitud: row.longitud, categoria_ids: row.categoria_ids }) });
   try {
-    const health = await request('GET', '/salud'); assert.equal(health.conectado, true); assert.equal(health.version, '2026-11-19'); record('Arranque sin token fijo: servicio y conexión comprobados');
+    const health = await request('GET', '/salud'); assert.equal(health.conectado, true); assert.equal(health.version, '2026-11-30'); record('Arranque sin token fijo: servicio y conexión comprobados');
     const login = await request('POST', '/login', { email: 'qa.admin@example.invalid', password: 'Pruebas1234' });
     assert.equal(login.usuario.administrador, true); assert.equal(login.usuario.usuario_id, users.admin.id); record('Login real con Argon2: sesión personal y rol administrativo conservados');
     const idle = await pool.query("SELECT pid FROM pg_stat_activity WHERE application_name=$1 AND state='idle'", ['qa_catalogo_api_13021']);
@@ -42,23 +42,23 @@ withDatabase(async ({ pool, name, port, host, user, password }) => {
       assert.equal(response.status, 503); await new Promise(resolve => setTimeout(resolve, 100));
     }
     assert(recovered); record('Conexión inactiva interrumpida: la API permanece activa y vuelve a conectarse');
-    assert.deepEqual(await get(), { atractivos: [], rutas: [], categorias: [], vista_previa: false }); record('BD vacía: catálogo público vacío, sin copias locales');
+    assert.deepEqual(await get(), { atractivos: [], rutas: [], categorias: [], experiencias:{visitas:[],servicios:[],eventos:[],ubicaciones:[]}, vista_previa: false }); record('BD vacía: catálogo público vacío, sin copias locales');
     await request('POST', '/admin/catalogo-inicial', { confirmacion: true }, 200, 'admin');
     assert.equal((await get()).rutas.length, 0); assert.equal((await get()).atractivos.length, 0); record('Población opcional: borradores ausentes del catálogo público');
     await request('GET', '/admin/vista-previa/catalogo', undefined, 401);
     await request('GET', '/admin/vista-previa/catalogo', undefined, 403, 'turista');
-    const draft = await preview(); assert.equal(draft.atractivos.length, 6); assert.equal(draft.rutas.length, 3); assert(draft.rutas.every(row => row.estado === 'borrador')); record('Vista previa: seis atractivos y tres rutas, acceso administrativo verificado por BD');
+    const draft = await preview(); assert.equal(draft.atractivos.length, 10); assert.equal(draft.rutas.length, 3); assert(draft.rutas.every(row => row.estado === 'borrador')); record('Vista previa: diez atractivos y tres rutas, acceso administrativo verificado por BD');
     assert.equal((await request('GET', '/catalogo?vista_previa=1')).rutas.length, 0); record('Un parámetro público no habilita acceso a borradores');
     for (const url of ['/catalogo?idioma=xx', '/catalogo?idioma=es&idioma=en', '/catalogo?idioma=es%27%3BDROP%20TABLE%20ruta', '/atractivos/1']) await request('GET', url, undefined, 400);
     await request('GET', '/atractivos/00000000-0000-0000-0000-000000000000', undefined, 404); record('Idioma, parámetros repetidos e identificadores inválidos rechazados sin ejecutar SQL inyectado');
     const adminPlaces = (await request('GET', '/admin/atractivos', undefined, 200, 'admin')).atractivos;
     for (const place of adminPlaces.filter(item => item.latitud != null)) await request('PATCH', `/admin/atractivos/${place.atractivo_id}/estado`, { estado: 'publicado' }, 200, 'admin');
     const routes = (await request('GET', '/admin/rutas', undefined, 200, 'admin')).rutas;
-    await request('PATCH', `/admin/rutas/${routes[0].ruta_id}/estado`, { estado: 'publicado' }, 409, 'admin');
+    const incomplete={...updateBody(routes[0]),duracion_estimada_minutos:null};await request('PUT',`/admin/rutas/${routes[0].ruta_id}`,incomplete,200,'admin');await request('PATCH', `/admin/rutas/${routes[0].ruta_id}/estado`, { estado: 'publicado' }, 409, 'admin');
     for (const route of routes) { await request('PUT', `/admin/rutas/${route.ruta_id}`, updateBody(route), 200, 'admin'); await request('PATCH', `/admin/rutas/${route.ruta_id}/estado`, { estado: 'publicado' }, 200, 'admin'); }
-    const published = await get(); assert.equal(published.atractivos.length, 5); assert.equal(published.rutas.length, 3); assert.equal(new Set(published.rutas.map(item => item.ruta_id)).size, 3); record('Publicación con requisitos existentes: cinco atractivos, tres rutas, cero duplicados');
+    const published = await get(); assert.equal(published.atractivos.length, 10); assert.equal(published.rutas.length, 3); assert.equal(new Set(published.rutas.map(item => item.ruta_id)).size, 3); record('Publicación con requisitos existentes: diez atractivos, tres rutas, cero duplicados');
     const cascoId = seed.rutas[1].id;
-    const casco = published.rutas.find(item => item.ruta_id === cascoId); assert.equal(casco.paradas.length, 12); assert.equal(casco.paradas.filter(stop => stop.latitud != null).length, 7); assert.equal(casco.paradas[1].latitud, null); record('Casco desde BD: doce paradas; siete GPS y cinco ausentes, sin aproximaciones sustitutas');
+    const casco = published.rutas.find(item => item.ruta_id === cascoId); assert.equal(casco.paradas.length, 12); assert.equal(casco.paradas.filter(stop => stop.latitud != null).length, 12); assert.equal(casco.paradas[1].latitud, seed.rutas[1].paradas[1].latitud); record('Casco desde BD: doce paradas; doce GPS con referencias aproximadas explícitas');
     const routeDetail = await request('GET', `/rutas/${cascoId}`); assert.deepEqual(routeDetail.paradas, casco.paradas); assert.equal((await request('GET', '/rutas')).length, 3); record('Compatibilidad de endpoints de rutas: misma ficha y paradas actuales');
     const placeId = seed.atractivos[0].id;
     assert.equal((await request('GET', `/atractivos/${placeId}`)).atractivo.atractivo_id, placeId); record('La ficha de atractivo por UUID consulta el contenido publicado');
@@ -113,3 +113,5 @@ withDatabase(async ({ pool, name, port, host, user, password }) => {
 }).catch(error => { console.error(error); process.exitCode = 1; });
 
 // RESULTADO 19/11/2026: 24 grupos correctos, 0 fallos; PostgreSQL 17.11/PostGIS 3.5.2 reales. BD y rol temporales eliminados al terminar.
+
+// RESULTADO 30/11/2026: 24 grupos correctos; 0 fallos; BD y rol temporales eliminados.

@@ -11,7 +11,7 @@ function fixture(preview = false) {
 
 test('El catálogo convierte IDs de BD sin agregar las antiguas copias locales', () => {
   const catalog = normalizeCatalog(fixture())
-  assert.equal(catalog.places.length, 6); assert.equal(catalog.routes.length, 3)
+  assert.equal(catalog.places.length, 10); assert.equal(catalog.routes.length, 3)
   assert(catalog.routes.every(route => route.source === 'api'))
 })
 test('La edición de texto e imagen se conserva literalmente; no se recupera texto local', () => {
@@ -20,8 +20,9 @@ test('La edición de texto e imagen se conserva literalmente; no se recupera tex
   assert.equal(result.routes[1].name, 'Nuevo nombre'); assert.equal(result.routes[1].stops[0].name, '<script>alert(1)</script>'); assert.equal(result.places[0].image, 'images/plaza.jpg')
 })
 test('GPS nulo sigue nulo aunque exista una aproximación en el folleto', () => {
-  const casco = normalizeCatalog(fixture()).routes.find(item => item.id === historicDatabaseRouteId)
-  assert.equal(casco.stops.length, 12); assert.equal(casco.stops.filter(stop => stop.coordinates).length, 7)
+  const data=fixture(); data.rutas[1].paradas[1].latitud=null; data.rutas[1].paradas[1].longitud=null
+  const casco = normalizeCatalog(data).routes.find(item => item.id === historicDatabaseRouteId)
+  assert.equal(casco.stops.length, 12); assert.equal(casco.stops.filter(stop => stop.coordinates).length, 11)
   assert.equal(casco.stops[1].coordinates, null)
 })
 test('El dibujo se habilita por las doce identidades y su orden, sin comparar nombres', () => {
@@ -47,10 +48,10 @@ test('Una parada nueva funciona en la lista/geográfico sin asignarle píxeles i
 })
 test('Iguales nombres con diferentes IDs son registros distintos, no una fusión arbitraria', () => {
   const input = fixture(); input.atractivos[1].nombre = input.atractivos[0].nombre
-  assert.equal(normalizeCatalog(input).places.length, 6)
+  assert.equal(normalizeCatalog(input).places.length, 10)
 })
 test('Una lista pública vacía permanece vacía', () => {
-  assert.deepEqual(normalizeCatalog({ vista_previa: false, atractivos: [], rutas: [], categorias: [] }), { places: [], routes: [], categories: [], preview: false })
+  assert.deepEqual(normalizeCatalog({ vista_previa: false, atractivos: [], rutas: [], categorias: [] }), { places: [], routes: [], categories: [], preview: false, experiences:{visitas:[],servicios:[],eventos:[],ubicaciones:[]} })
 })
 test('La vista previa acepta borradores incompletos y no inventa duración ni GPS', () => {
   const input = fixture(true); input.rutas[0].nombre = null; input.rutas[0].duracion_estimada_minutos = null; input.rutas[0].paradas = []

@@ -1,0 +1,574 @@
+{
+  "visitas": [
+    {
+      "atractivo_id": "79e650f2-a038-5ac3-90b4-fe77e5a8fd6d",
+      "tema": "museo",
+      "direccion": "Avenida Diego Portales 02, Casablanca",
+      "web_url": "https://www.registromuseoschile.cl/663/w3-article-118500.html",
+      "textos": {
+        "es": {
+          "historia": "",
+          "visita": "Ingreso gratuito, sujeto a apertura del establecimiento.",
+          "horario": "El Registro de Museos informa atención de lunes a viernes, de 08:30 a 14:00 y de 15:00 a 17:30. Los cierres extraordinarios se informan por el establecimiento.",
+          "narracion": "",
+          "audio_url": ""
+        },
+        "en": {
+          "historia": "",
+          "visita": "Free admission, subject to the venue being open.",
+          "horario": "The Museum Register lists Monday-to-Friday opening from 08:30 to 14:00 and 15:00 to 17:30. Exceptional closures are announced by the venue.",
+          "narracion": "",
+          "audio_url": ""
+        }
+      },
+      "guia": [
+        {
+          "id": "huellas_territorio",
+          "textos": {
+            "es": {
+              "titulo": "Huellas del territorio",
+              "texto": "La colección paleontológica permite observar testimonios de ambientes anteriores al poblamiento humano. Los fósiles amplían la historia del valle más allá de las memorias escritas."
+            },
+            "en": {
+              "titulo": "Traces of the landscape",
+              "texto": "The palaeontological collection holds evidence of environments predating human settlement. Fossils extend the valley's history beyond written records."
+            }
+          }
+        },
+        {
+          "id": "primeras_comunidades",
+          "textos": {
+            "es": {
+              "titulo": "Primeras comunidades",
+              "texto": "Las piezas de las tradiciones Bato y Aconcagua, junto con testimonios de presencia inca, permiten conocer prácticas de alimentación, alfarería y vida cotidiana de las primeras comunidades."
+            },
+            "en": {
+              "titulo": "Early communities",
+              "texto": "Objects from the Bato and Aconcagua traditions, alongside evidence of Inca presence, reveal food practices, pottery and everyday life among early communities."
+            }
+          }
+        },
+        {
+          "id": "vida_campesina",
+          "textos": {
+            "es": {
+              "titulo": "Vida campesina",
+              "texto": "Los objetos de la colección histórica acercan al trabajo y a las costumbres del mundo rural. La exposición permite reconocer transformaciones entre las actividades del campo y la vida del pueblo."
+            },
+            "en": {
+              "titulo": "Rural life",
+              "texto": "Objects in the historical collection introduce rural work and customs. The displays reveal changes connecting agricultural life with the development of the town."
+            }
+          }
+        },
+        {
+          "id": "memoria_archivo",
+          "textos": {
+            "es": {
+              "titulo": "Memoria local",
+              "texto": "El Archivo Patrimonial reúne memoria visual, documentos históricos y registros de décima y verso improvisado. Estos testimonios complementan los objetos del museo y conservan expresiones de la identidad local."
+            },
+            "en": {
+              "titulo": "Local memory",
+              "texto": "The Heritage Archive brings together visual memory, historical documents and records of improvised verse. These testimonies complement the museum's objects and preserve expressions of local identity."
+            }
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "titulo": "RegistroMuseosChile: MuseoArqueológicoyAntropológicoCasablanca, actualizado22enero2026",
+          "url": "https://www.registromuseoschile.cl/663/w3-article-118500.html"
+        },
+        {
+          "titulo": "Museo Municipal y Archivo Patrimonial",
+          "url": "https://municipalidadcasablanca.cl/index.php?Itemid=101&catid=12&id=38%3Amuseo&option=com_content&view=article"
+        }
+      ],
+      "aviso": {
+        "es": {
+          "texto": ""
+        },
+        "en": {
+          "texto": ""
+        }
+      },
+      "cierre_desde": null,
+      "cierre_hasta": null,
+      "tipo_aviso": "informacion"
+    },
+    {
+      "atractivo_id": "6ecf2149-2edf-51b4-ae35-dca4d813c0ec",
+      "tema": "patrimonio",
+      "direccion": "Plaza de Armas, Casablanca",
+      "web_url": "https://www.archivonacional.gob.cl/fundacion-de-casablanca",
+      "textos": {
+        "es": {
+          "historia": "",
+          "visita": "La visita exterior respeta los accesos y la actividad del establecimiento.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        },
+        "en": {
+          "historia": "",
+          "visita": "Exterior visits respect the venue’s access conditions and activities.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        }
+      },
+      "guia": [],
+      "fuentes": [
+        {
+          "titulo": "Archivo Nacional: Fundación de Casablanca",
+          "url": "https://www.archivonacional.gob.cl/fundacion-de-casablanca"
+        }
+      ],
+      "aviso": {
+        "es": {
+          "texto": ""
+        },
+        "en": {
+          "texto": ""
+        }
+      },
+      "cierre_desde": null,
+      "cierre_hasta": null,
+      "tipo_aviso": "informacion"
+    },
+    {
+      "atractivo_id": "dda20210-be8b-5063-8849-37c8960d451e",
+      "tema": "patrimonio",
+      "direccion": "Plaza de Armas, Casablanca",
+      "web_url": "https://biblioredes.gob.cl/bibliotecas/casablanca/contenidos-locales",
+      "textos": {
+        "es": {
+          "historia": "",
+          "visita": "La visita exterior respeta los accesos y la actividad del establecimiento.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        },
+        "en": {
+          "historia": "",
+          "visita": "Exterior visits respect the venue’s access conditions and activities.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        }
+      },
+      "guia": [],
+      "fuentes": [
+        {
+          "titulo": "BibliotecaPúblicaCasablanca/BiblioRedes: ParroquiaSantaBárbara",
+          "url": "https://biblioredes.gob.cl/bibliotecas/casablanca/contenidos-locales"
+        }
+      ],
+      "aviso": {
+        "es": {
+          "texto": ""
+        },
+        "en": {
+          "texto": ""
+        }
+      },
+      "cierre_desde": null,
+      "cierre_hasta": null,
+      "tipo_aviso": "informacion"
+    },
+    {
+      "atractivo_id": "0836ef48-946b-5958-b4bc-76b3fa99d611",
+      "tema": "patrimonio",
+      "direccion": "Avenida Diego Portales 02, Casablanca",
+      "web_url": "https://www.biblioredes.gob.cl/bibliotecas/casablanca/noticias/cuenta-cuentos",
+      "textos": {
+        "es": {
+          "historia": "",
+          "visita": "La visita exterior respeta los accesos y la actividad del establecimiento.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        },
+        "en": {
+          "historia": "",
+          "visita": "Exterior visits respect the venue’s access conditions and activities.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        }
+      },
+      "guia": [],
+      "fuentes": [
+        {
+          "titulo": "BiblioRedes: BibliotecaAlejandroGalaz, programa delectura,2009",
+          "url": "https://www.biblioredes.gob.cl/bibliotecas/casablanca/noticias/cuenta-cuentos"
+        }
+      ],
+      "aviso": {
+        "es": {
+          "texto": ""
+        },
+        "en": {
+          "texto": ""
+        }
+      },
+      "cierre_desde": null,
+      "cierre_hasta": null,
+      "tipo_aviso": "informacion"
+    },
+    {
+      "atractivo_id": "1f682273-6957-5dbf-8f87-adb8c349a333",
+      "tema": "patrimonio",
+      "direccion": "Avenida Diego Portales 02, Casablanca",
+      "web_url": "https://municipalidadcasablanca.cl/index.php?Itemid=101&catid=12&id=37%3Acentro-cultural&option=com_content&view=article",
+      "textos": {
+        "es": {
+          "historia": "",
+          "visita": "La visita exterior respeta los accesos y la actividad del establecimiento.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        },
+        "en": {
+          "historia": "",
+          "visita": "Exterior visits respect the venue’s access conditions and activities.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        }
+      },
+      "guia": [],
+      "fuentes": [
+        {
+          "titulo": "Municipalidad deCasablanca: CentroCultural",
+          "url": "https://municipalidadcasablanca.cl/index.php?Itemid=101&catid=12&id=37%3Acentro-cultural&option=com_content&view=article"
+        }
+      ],
+      "aviso": {
+        "es": {
+          "texto": ""
+        },
+        "en": {
+          "texto": ""
+        }
+      },
+      "cierre_desde": null,
+      "cierre_hasta": null,
+      "tipo_aviso": "informacion"
+    },
+    {
+      "atractivo_id": "59ef1d81-6c45-5bc5-a20e-0c0be94944d6",
+      "tema": "patrimonio",
+      "direccion": "Avenida Diego Portales 02, Casablanca",
+      "web_url": "https://municipalidadcasablanca.cl/index.php?Itemid=101&catid=12&id=36%3Ateatro-municipal&option=com_content&view=article",
+      "textos": {
+        "es": {
+          "historia": "",
+          "visita": "La visita exterior respeta los accesos y la actividad del establecimiento.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        },
+        "en": {
+          "historia": "",
+          "visita": "Exterior visits respect the venue’s access conditions and activities.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        }
+      },
+      "guia": [],
+      "fuentes": [
+        {
+          "titulo": "Municipalidad: TeatroMunicipal",
+          "url": "https://municipalidadcasablanca.cl/index.php?Itemid=101&catid=12&id=36%3Ateatro-municipal&option=com_content&view=article"
+        }
+      ],
+      "aviso": {
+        "es": {
+          "texto": ""
+        },
+        "en": {
+          "texto": ""
+        }
+      },
+      "cierre_desde": null,
+      "cierre_hasta": null,
+      "tipo_aviso": "informacion"
+    },
+    {
+      "atractivo_id": "720bb04e-faea-592a-b546-bcb7e2744ab0",
+      "tema": "enoturismo",
+      "direccion": "Hijuela Nº 2, Ex Fundo Santa Rosa, sector Las Dichas, Casablanca",
+      "web_url": "https://casasdelbosque.cl/es/content/86-enoturismo",
+      "textos": {
+        "es": {
+          "historia": "",
+          "visita": "Los recorridos y restaurantes se reservan directamente con la viña. El acceso a sectores interiores depende de la experiencia contratada y de su disponibilidad.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        },
+        "en": {
+          "historia": "",
+          "visita": "Tours and restaurant visits are booked directly with the estate. Access to internal areas depends on the booked experience and availability.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        }
+      },
+      "guia": [],
+      "fuentes": [
+        {
+          "titulo": "Sitio oficial del establecimiento",
+          "url": "https://casasdelbosque.cl/es/blog/2022/nueva-apuesta-de-enoturismo-en-casablanca-ahora-te-toca-a-ti-en-casas-del-bosque"
+        },
+        {
+          "titulo": "Sitio oficial del establecimiento",
+          "url": "https://casasdelbosque.cl/es/content/86-enoturismo"
+        },
+        {
+          "titulo": "Sitio oficial del establecimiento",
+          "url": "https://casasdelbosque.cl/es/content/106-contacto"
+        },
+        {
+          "titulo": "Sitio oficial del establecimiento",
+          "url": "https://casasdelbosque.cl/es/content/41-restaurant"
+        }
+      ],
+      "aviso": {
+        "es": {
+          "texto": ""
+        },
+        "en": {
+          "texto": ""
+        }
+      },
+      "cierre_desde": null,
+      "cierre_hasta": null,
+      "tipo_aviso": "informacion"
+    },
+    {
+      "atractivo_id": "4f16fd54-af53-5203-8cd9-3b8f1ce64a14",
+      "tema": "enoturismo",
+      "direccion": "Ruta 68, kilómetro 60,7, Casablanca",
+      "web_url": "https://www.emiliana.cl/visitanos/tours-degustaciones/",
+      "textos": {
+        "es": {
+          "historia": "",
+          "visita": "La visita se coordina con la viña. La tienda y los recorridos tienen horarios diferenciados por temporada; la reserva oficial informa la disponibilidad.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        },
+        "en": {
+          "historia": "",
+          "visita": "Visits are arranged with the winery. Shop and tour schedules vary by season; current availability is provided by the official booking service.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        }
+      },
+      "guia": [],
+      "fuentes": [
+        {
+          "titulo": "Sitio oficial del establecimiento",
+          "url": "https://www.emiliana.cl/nosotros/historia/"
+        },
+        {
+          "titulo": "Sitio oficial del establecimiento",
+          "url": "https://www.emiliana.cl/visitanos/tours-degustaciones/"
+        },
+        {
+          "titulo": "Sitio oficial del establecimiento",
+          "url": "https://www.emiliana.cl/wp6/wp-content/uploads/2015/06/mapa-wineshop-emiliana.pdf"
+        }
+      ],
+      "aviso": {
+        "es": {
+          "texto": ""
+        },
+        "en": {
+          "texto": ""
+        }
+      },
+      "cierre_desde": null,
+      "cierre_hasta": null,
+      "tipo_aviso": "informacion"
+    },
+    {
+      "atractivo_id": "54f66a25-1737-5059-9a57-f78c5b06f567",
+      "tema": "enoturismo",
+      "direccion": "Ruta 68, kilómetro 66, Valle de Casablanca",
+      "web_url": "https://vinedosveramonte.cl/visitanos/",
+      "textos": {
+        "es": {
+          "historia": "",
+          "visita": "Las condiciones, disponibilidad y modalidades de visita se consultan en la reserva oficial. Los espacios de producción se recorren conforme a las indicaciones del establecimiento.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        },
+        "en": {
+          "historia": "",
+          "visita": "Visit conditions, availability and options are listed through the official booking service. Production areas are visited according to the estate's instructions.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        }
+      },
+      "guia": [],
+      "fuentes": [
+        {
+          "titulo": "Sitio oficial del establecimiento",
+          "url": "https://vinedosveramonte.cl/visitanos/"
+        },
+        {
+          "titulo": "Sitio oficial del establecimiento",
+          "url": "https://veramonte.tourpay.cl/es/tours/"
+        },
+        {
+          "titulo": "Referencia cartográfica de visita",
+          "url": "https://www.enoturismochile.cl/vinas-abiertas-al-turismo/valle-de-casablanca/veramonte/"
+        },
+        {
+          "titulo": "Referencia cartográfica de visita",
+          "url": "https://www.openstreetmap.org/way/110483184"
+        }
+      ],
+      "aviso": {
+        "es": {
+          "texto": ""
+        },
+        "en": {
+          "texto": ""
+        }
+      },
+      "cierre_desde": null,
+      "cierre_hasta": null,
+      "tipo_aviso": "informacion"
+    },
+    {
+      "atractivo_id": "daeb36a1-bee3-5d28-b0d1-2f41404272b0",
+      "tema": "enoturismo",
+      "direccion": "Camino Lo Ovalle, kilómetro 1, Casablanca",
+      "web_url": "https://bodegasre.cl/categoria/enoturismo/",
+      "textos": {
+        "es": {
+          "historia": "",
+          "visita": "La disponibilidad se confirma directamente con la bodega. Las visitas de domingo pueden ofrecer un recorrido distinto del programa de los demás días.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        },
+        "en": {
+          "historia": "",
+          "visita": "Availability is confirmed directly with the winery. Sunday visits may follow a different programme from those offered on other days.",
+          "horario": "",
+          "narracion": "",
+          "audio_url": ""
+        }
+      },
+      "guia": [],
+      "fuentes": [
+        {
+          "titulo": "Sitio oficial del establecimiento",
+          "url": "https://bodegasre.cl/"
+        },
+        {
+          "titulo": "Sitio oficial del establecimiento",
+          "url": "https://bodegasre.cl/familia-re/"
+        },
+        {
+          "titulo": "Sitio oficial del establecimiento",
+          "url": "https://bodegasre.cl/producto/tour-re/"
+        },
+        {
+          "titulo": "Referencia cartográfica de visita",
+          "url": "https://www.openstreetmap.org/node/4324423389"
+        }
+      ],
+      "aviso": {
+        "es": {
+          "texto": ""
+        },
+        "en": {
+          "texto": ""
+        }
+      },
+      "cierre_desde": null,
+      "cierre_hasta": null,
+      "tipo_aviso": "informacion"
+    }
+  ],
+  "servicios": [
+    {
+      "id": "60f6d87b-6075-5015-ac01-d84198ba5ece",
+      "tipo": "bano",
+      "activo": true,
+      "textos": {
+        "es": {
+          "nombre": "Baño del museo",
+          "descripcion": "El museo declara un baño entre sus servicios al público. Su uso depende de la apertura y de las indicaciones del establecimiento."
+        },
+        "en": {
+          "nombre": "Museum restroom",
+          "descripcion": "The museum lists a restroom among its visitor facilities. Access depends on opening times and the venue's instructions."
+        }
+      },
+      "direccion": "Avenida Diego Portales 02, Casablanca",
+      "web_url": "https://www.registromuseoschile.cl/663/w3-article-118500.html",
+      "latitud": -33.320763,
+      "longitud": -71.411184,
+      "fuente": "https://www.registromuseoschile.cl/663/w3-article-118500.html",
+      "atractivo_id": "79e650f2-a038-5ac3-90b4-fe77e5a8fd6d"
+    },
+    {
+      "id": "cdd852e8-86cd-5d57-bbc3-fb08593237e4",
+      "tipo": "gastronomia",
+      "activo": true,
+      "textos": {
+        "es": {
+          "nombre": "Restaurante Tanino",
+          "descripcion": "El restaurante de Casas del Bosque vincula su cocina con los vinos de la viña y productos de su huerto. La atención se coordina mediante reserva."
+        },
+        "en": {
+          "nombre": "Tanino Restaurant",
+          "descripcion": "The Casas del Bosque restaurant connects its cuisine with the estate's wines and garden produce. Dining is arranged through a booking."
+        }
+      },
+      "direccion": "Viña Casas del Bosque, Hijuela Nº2, Ex Fundo Santa Rosa, Casablanca",
+      "web_url": "https://casasdelbosque.cl/es/content/41-restaurant",
+      "latitud": -33.3174912,
+      "longitud": -71.4349889,
+      "fuente": "https://casasdelbosque.cl/es/content/41-restaurant",
+      "atractivo_id": "720bb04e-faea-592a-b546-bcb7e2744ab0"
+    }
+  ],
+  "eventos": [
+    {
+      "id": "75c8c4f2-219a-5b24-b9cf-26cd98253709",
+      "estado": "publicado",
+      "textos": {
+        "es": {
+          "nombre": "Feria Navideña de Casablanca 2026",
+          "descripcion": "La convocatoria municipal establece una feria de emprendedores, productores locales y artesanos en la Plaza de Armas, del 11 al 24 de diciembre de 2026."
+        },
+        "en": {
+          "nombre": "Casablanca Christmas Fair 2026",
+          "descripcion": "The municipal announcement schedules a fair for entrepreneurs, local producers and craftspeople in Plaza de Armas from 11 to 24 December 2026."
+        }
+      },
+      "desde": "2026-12-11",
+      "hasta": "2026-12-24",
+      "horario": "",
+      "lugar": "Plaza de Armas de Casablanca",
+      "web_url": "https://municipalidadcasablanca.cl/index.php?Itemid=372&id=60%3Aconvocatoria-emprendedores-feria-navidena-2026&option=com_phocadownload&view=category",
+      "latitud": -33.32052365,
+      "longitud": -71.41010835,
+      "fuente": "https://municipalidadcasablanca.cl/index.php?Itemid=372&id=60%3Aconvocatoria-emprendedores-feria-navidena-2026&option=com_phocadownload&view=category",
+      "atractivo_id": "6ecf2149-2edf-51b4-ae35-dca4d813c0ec"
+    }
+  ]
+}

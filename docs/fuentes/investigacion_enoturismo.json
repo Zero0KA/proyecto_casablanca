@@ -1,0 +1,136 @@
+{
+  "fecha_revision": "2026-11-30",
+  "criterio": "Textos originales breves en tercera persona. Las coordenadas son referencias cartográficas de visita, no levantamientos topográficos ni autorización de ingreso. Los horarios informativos no garantizan apertura en tiempo real.",
+  "vinas": [
+    {
+      "codigo": "casas_del_bosque",
+      "nombre": "Viña Casas del Bosque",
+      "direccion": "Hijuela Nº 2, Ex Fundo Santa Rosa, sector Las Dichas, Casablanca",
+      "latitud": -33.3174912,
+      "longitud": -71.4349889,
+      "tipo_ubicacion": "Punto de acceso publicado por la viña en su enlace Waze",
+      "evidencia_coordenadas": "El HTML de la página oficial de contacto contiene https://ul.waze.com/ul?place=ChIJZ4iHJyfPYpYR_t_bNE6g844&ll=-33.31749120%2C-71.43498890&navigate=yes . La ficha de Enoturismo Chile reproduce -33.317491,-71.434989. El nodo OSM1683636014 antiguo queda unos150m apartado y no se priorizó.",
+      "web": "https://casasdelbosque.cl/es/content/86-enoturismo",
+      "contacto": "turismo@casasdelbosque.cl",
+      "es": "Fundada por la familia Cúneo Solari en 1993, Casas del Bosque se encuentra en Las Dichas. Su propuesta reúne vinos de clima frío, recorridos por la bodega y gastronomía vinculada al viñedo. Los jardines y el huerto de manejo orgánico forman parte de sus experiencias de visita.",
+      "en": "Founded by the Cúneo Solari family in 1993, Casas del Bosque lies in Las Dichas. Its visitor experiences combine cool-climate wines, winery tours and vineyard-based dining. Gardens and an organically managed vegetable plot also form part of the estate's visitor offer.",
+      "visita_es": "Los recorridos y restaurantes se reservan directamente con la viña. El acceso a sectores interiores depende de la experiencia contratada y de su disponibilidad.",
+      "visita_en": "Tours and restaurant visits are booked directly with the estate. Access to internal areas depends on the booked experience and availability.",
+      "fuentes": ["https://casasdelbosque.cl/es/blog/2022/nueva-apuesta-de-enoturismo-en-casablanca-ahora-te-toca-a-ti-en-casas-del-bosque", "https://casasdelbosque.cl/es/content/86-enoturismo", "https://casasdelbosque.cl/es/content/106-contacto", "https://casasdelbosque.cl/es/content/41-restaurant"]
+    },
+    {
+      "codigo": "emiliana",
+      "nombre": "Viña Emiliana",
+      "direccion": "Ruta 68, kilómetro 60,7, Casablanca",
+      "latitud": -33.3588889,
+      "longitud": -71.3094444,
+      "tipo_ubicacion": "Referencia GPS de acceso publicada por Emiliana; precisión original de un segundo de arco",
+      "evidencia_coordenadas": "PDF oficial Wine Shop Maps-private: GPS33°21′32″S,71°18′34″O. Descargado y leído con PyMuPDF; el buscador no podía abrirlo por12MB. Conversión decimal directa. El centro !2d/!3d del iframe de Google es centro de cámara y NO el punto de la viña; no usarlo como coordenada.",
+      "web": "https://www.emiliana.cl/visitanos/tours-degustaciones/",
+      "contacto": "wineshop@emiliana.cl",
+      "es": "Emiliana inició su transformación hacia la agricultura orgánica y biodinámica en 1998. En Casablanca, las visitas presentan el suelo, la huerta, las variedades de vid y los animales que participan en el manejo del campo. La experiencia vincula la elaboración del vino con la biodiversidad del viñedo.",
+      "en": "Emiliana began its transition to organic and biodynamic farming in 1998. Its Casablanca visits introduce soils, the vegetable garden, grape varieties and animals involved in managing the estate. The experience connects winemaking with vineyard biodiversity.",
+      "visita_es": "La visita se coordina con la viña. La tienda y los recorridos tienen horarios diferenciados por temporada; la reserva oficial informa la disponibilidad.",
+      "visita_en": "Visits are arranged with the winery. Shop and tour schedules vary by season; current availability is provided by the official booking service.",
+      "fuentes": ["https://www.emiliana.cl/nosotros/historia/", "https://www.emiliana.cl/visitanos/tours-degustaciones/", "https://www.emiliana.cl/wp6/wp-content/uploads/2015/06/mapa-wineshop-emiliana.pdf"],
+      "horario_fuente_solo_documentacion": "Fuente oficial: diciembre-marzo tiendaL-S09–17; abril-noviembre tiendaM-S09–17. ToursM-S10:30/12:30/14:30 en ambas temporadas. No inferir que la tienda abre implica tour sin reserva. No publicar precios ni horarios fijos sin actualización periódica."
+    },
+    {
+      "codigo": "veramonte",
+      "nombre": "Viñedos Orgánicos Veramonte",
+      "direccion": "Ruta 68, kilómetro 66, Valle de Casablanca",
+      "latitud": -33.370378,
+      "longitud": -71.294783,
+      "tipo_ubicacion": "Punto de visita de la ficha de Enoturismo Chile, corroborado por la ubicación de la bodega en OSM",
+      "evidencia_coordenadas": "HTML de Enoturismo Chile contiene JSON-LDgeo.latitude=-33.370378,longitude=-71.294783 y el mismo marcador. OSMway110483184 contiene la bodega; centroMapcarta-33.37057,-71.29408. Se prioriza marcador del programa turístico sobre centro poligonal. Guía CorporaciónRegionalTurismo da-33.3703646,-71.2949116, unos12m. Sitio oficial de reservas confirmaRuta68km66; ficha Sernatur antigua dicekm60 y registro no vigente, NO usar como autoridad de vigencia.",
+      "web": "https://vinedosveramonte.cl/visitanos/",
+      "contacto": "reservas.casablanca@veramonte.cl",
+      "es": "Veramonte desarrolla una propuesta de viticultura orgánica en el Valle de Casablanca. Sus recorridos parten en La Casona e incorporan viñedos, bodega y espacios dedicados al suelo y la biodiversidad. Las experiencias con degustación presentan distintas expresiones de sus vinos y requieren reserva.",
+      "en": "Veramonte develops an organic winegrowing approach in Casablanca Valley. Tours begin at La Casona and include vineyards, the winery and spaces devoted to soil and biodiversity. Tasting experiences present different expressions of the estate's wines and require a booking.",
+      "visita_es": "Las condiciones, disponibilidad y modalidades de visita se consultan en la reserva oficial. Los espacios de producción se recorren conforme a las indicaciones del establecimiento.",
+      "visita_en": "Visit conditions, availability and options are listed through the official booking service. Production areas are visited according to the estate's instructions.",
+      "fuentes": ["https://vinedosveramonte.cl/visitanos/", "https://veramonte.tourpay.cl/es/tours/", "https://www.enoturismochile.cl/vinas-abiertas-al-turismo/valle-de-casablanca/veramonte/", "https://www.openstreetmap.org/way/110483184"],
+      "horario_fuente_solo_documentacion": "HomeactualL-D09–17:30; blogantiguo09–18 y EnoturismoChile09:30–17. Evitar sobreescribir un horario institucional validado a partir de fuentes contradictorias."
+    },
+    {
+      "codigo": "bodegas_re",
+      "nombre": "Bodegas RE",
+      "direccion": "Camino Lo Ovalle, kilómetro 1, Casablanca",
+      "latitud": -33.304088,
+      "longitud": -71.397765,
+      "tipo_ubicacion": "Punto publicado en el enlace Waze del sitio oficial",
+      "evidencia_coordenadas": "HTMLhomeoficialenlazahttps://www.waze.com/es/live-map/directions?to=ll.-33.304088%2C-71.397765 . OSMnode4324423389: -33.3042470,-71.3976778, corroboraelmismoestablecimiento.",
+      "web": "https://bodegasre.cl/categoria/enoturismo/",
+      "contacto": "contacto@bodegasre.cl",
+      "es": "El proyecto familiar de Bodegas RE comenzó en 2008 y abrió su bodega de Casablanca en 2012. Su propuesta recupera el uso de tinajas de arcilla y lo combina con conocimientos actuales de elaboración. La visita incluye espacios de producción y una bodega subterránea, según la modalidad reservada.",
+      "en": "The Bodegas RE family project began in 2008 and opened its Casablanca winery in 2012. It combines clay-vessel traditions with contemporary winemaking knowledge. Depending on the booked experience, visits include production spaces and an underground cellar.",
+      "visita_es": "La disponibilidad se confirma directamente con la bodega. Las visitas de domingo pueden ofrecer un recorrido distinto del programa de los demás días.",
+      "visita_en": "Availability is confirmed directly with the winery. Sunday visits may follow a different programme from those offered on other days.",
+      "fuentes": ["https://bodegasre.cl/", "https://bodegasre.cl/familia-re/", "https://bodegasre.cl/producto/tour-re/", "https://www.openstreetmap.org/node/4324423389"],
+      "horario_fuente_solo_documentacion": "WeboficialpresentaL-S10–18; domingo17:00encontactoy17:30enhome. No fijarcierreexactodeldomingo sinconfirmacióndelaentidad."
+    }
+  ],
+  "enoturismo": {
+    "titulo_es": "Enoturismo en el Valle de Casablanca",
+    "titulo_en": "Wine tourism in Casablanca Valley",
+    "descripcion_es": "La influencia del Pacífico y sus neblinas contribuye al clima fresco del valle. El desarrollo vitivinícola moderno tomó impulso con las plantaciones de Pablo Morandé en 1982. Viñedos, bodegas y gastronomía permiten conocer distintos vínculos entre el paisaje, el trabajo agrícola y la elaboración del vino.",
+    "descripcion_en": "Pacific influence and coastal fog contribute to the valley's cool climate. Modern winegrowing gained momentum with Pablo Morandé's plantings in 1982. Vineyards, wineries and gastronomy reveal connections between the landscape, agricultural work and winemaking.",
+    "fuentes": ["https://morande.cl/casablanca-y-morande/", "https://casasdelbosque.cl/es/content/86-enoturismo"],
+    "historias": [
+      {"codigo":"mujeres_vino","es":"Piedad Morandé participa como enóloga y administradora de Bodegas RE. Su trayectoria vincula la formación profesional con la conservación de tradiciones familiares de elaboración. Su trabajo ofrece un ejemplo concreto de la participación de las mujeres en el vino de Casablanca.","en":"Piedad Morandé works as a winemaker and administrator at Bodegas RE. Her career combines professional training with the preservation of family winemaking traditions. Her work provides a concrete example of women's participation in Casablanca's wine sector.","fuente":"https://bodegasre.cl/familia-re/"},
+      {"codigo":"transformacion_vino_chile","es":"Desde mediados del siglo XIX, la vitivinicultura chilena incorporó tecnología, capital y conocimientos europeos. La crisis de la filoxera favoreció la llegada de especialistas disponibles para trabajar en Chile. Este proceso nacional precede al desarrollo moderno del Valle de Casablanca.","en":"From the mid-nineteenth century, Chilean wine production incorporated European technology, investment and expertise. The phylloxera crisis helped make specialists available to work in Chile. This national process predates the modern development of Casablanca Valley.","fuente":"https://www.memoriachilena.gob.cl/602/w3-article-98195.html"}
+    ],
+    "visita_es": "Las viñas son establecimientos privados. Las reservas, el transporte y los accesos interiores se coordinan con cada entidad. La consulta del mapa no equivale a una autorización de ingreso. Las degustaciones con alcohol corresponden a personas mayores de edad; la conducción requiere una alternativa sin consumo.",
+    "visita_en": "Wineries are private establishments. Bookings, transport and access to internal areas are arranged with each estate. Viewing a map does not grant access. Alcohol tastings are for adults of legal drinking age; driving requires an alternative without alcohol consumption."
+  },
+  "museo": {
+    "nombre": "Museo Arqueológico y Antropológico de Casablanca",
+    "direccion": "Avenida Diego Portales 02, Casablanca",
+    "latitud": -33.320763,
+    "longitud": -71.411184,
+    "coordenadas_fuente": "https://www.registromuseoschile.cl/663/kml-article-118500.kml",
+    "coordenadas_evidencia": "KMLprimariodelRegistro: Pointcoordinates-71.411184,-33.320763 (lon,lat). Descargadoyleído. Mismoedificiodelcatálogoactual; laseedexistenteusaotrospuntosdentrodelcomplejocultural, noesnecesariomoverlossindecisiónexplícita.",
+    "es": "Fundado en 1995, el museo conserva colecciones arqueológicas, paleontológicas e históricas del territorio. Sus piezas y archivo relacionan a las primeras comunidades del valle con la vida rural y la memoria de Casablanca.",
+    "en": "Founded in 1995, the museum preserves archaeological, palaeontological and historical collections from the area. Its objects and archive connect the valley's earliest communities with rural life and Casablanca's memory.",
+    "entrada_es": "Ingreso gratuito, sujeto a apertura del establecimiento.",
+    "entrada_en": "Free admission, subject to the venue being open.",
+    "horario_es": "El Registro de Museos informa atención de lunes a viernes, de 08:30 a 14:00 y de 15:00 a 17:30. Los cierres extraordinarios se informan por el establecimiento.",
+    "horario_en": "The Museum Register lists Monday-to-Friday opening from 08:30 to 14:00 and 15:00 to 17:30. Exceptional closures are announced by the venue.",
+    "advertencia_documental": "RMCactualizado22ene2026priorizadosobremunicipalantiguoqueseñalaM-V09:30–14/15–17:30,S-D10–18. No calcular 'abiertoahora' conestashorascomo garantía. Horarios/avisosdebensereditables. NocopiaressinverificarlateléfonoRMCparecefaltonúmero(+5632277480).",
+    "recorrido_tematico": [
+      {"codigo":"huellas_territorio","orden":1,"nombre_es":"Huellas del territorio","nombre_en":"Traces of the landscape","es":"La colección paleontológica permite observar testimonios de ambientes anteriores al poblamiento humano. Los fósiles amplían la historia del valle más allá de las memorias escritas.","en":"The palaeontological collection holds evidence of environments predating human settlement. Fossils extend the valley's history beyond written records.","fuentes":["https://www.registromuseoschile.cl/663/w3-article-118500.html"]},
+      {"codigo":"primeras_comunidades","orden":2,"nombre_es":"Primeras comunidades","nombre_en":"Early communities","es":"Las piezas de las tradiciones Bato y Aconcagua, junto con testimonios de presencia inca, permiten conocer prácticas de alimentación, alfarería y vida cotidiana de las primeras comunidades.","en":"Objects from the Bato and Aconcagua traditions, alongside evidence of Inca presence, reveal food practices, pottery and everyday life among early communities.","fuentes":["https://www.registromuseoschile.cl/663/w3-article-118500.html","https://municipalidadcasablanca.cl/index.php?Itemid=101&catid=12&id=38%3Amuseo&option=com_content&view=article"]},
+      {"codigo":"vida_campesina","orden":3,"nombre_es":"Vida campesina","nombre_en":"Rural life","es":"Los objetos de la colección histórica acercan al trabajo y a las costumbres del mundo rural. La exposición permite reconocer transformaciones entre las actividades del campo y la vida del pueblo.","en":"Objects in the historical collection introduce rural work and customs. The displays reveal changes connecting agricultural life with the development of the town.","fuentes":["https://www.registromuseoschile.cl/663/w3-article-118500.html","https://municipalidadcasablanca.cl/index.php?Itemid=101&catid=12&id=38%3Amuseo&option=com_content&view=article"]},
+      {"codigo":"memoria_archivo","orden":4,"nombre_es":"Memoria local","nombre_en":"Local memory","es":"El Archivo Patrimonial reúne memoria visual, documentos históricos y registros de décima y verso improvisado. Estos testimonios complementan los objetos del museo y conservan expresiones de la identidad local.","en":"The Heritage Archive brings together visual memory, historical documents and records of improvised verse. These testimonies complement the museum's objects and preserve expressions of local identity.","fuentes":["https://municipalidadcasablanca.cl/index.php?Itemid=101&catid=12&id=38%3Amuseo&option=com_content&view=article"]}
+    ],
+    "limite_guia": "Son cuatro ejes temáticos de consulta. No afirmar que corresponden exactamente a cuatro salas físicas, ni agregar cuatro coordenadasGPSduplicadas como si fueran puntos urbanos. La autoguía debeabrirseendetaildelmuseooparadaexistente.",
+    "fuentes": ["https://www.registromuseoschile.cl/663/w3-article-118500.html", "https://municipalidadcasablanca.cl/index.php?Itemid=101&catid=12&id=38%3Amuseo&option=com_content&view=article", "https://municipalidadcasablanca.cl/index.php?Itemid=372&id=27%3Amuseo-municipal&option=com_phocadownload&view=category"]
+  },
+  "servicios": [
+    {"codigo":"bano_museo","nombre_es":"Baño del museo","nombre_en":"Museum restroom","tipo":"bano","latitud":-33.320763,"longitud":-71.411184,"es":"El museo declara un baño entre sus servicios al público. Su uso depende de la apertura y de las indicaciones del establecimiento.","en":"The museum lists a restroom among its visitor facilities. Access depends on opening times and the venue's instructions.","fuente":"https://www.registromuseoschile.cl/663/w3-article-118500.html","notas":"Noafirmar24h,accesouniversalgratuitoindependientedelmuseo,bañoadaptadoosinreservaporquenosehaverificado."},
+    {"codigo":"biblioteca_publica","nombre_es":"Biblioteca Pública Alejandro Galaz","nombre_en":"Alejandro Galaz Public Library","tipo":"cultura","direccion":"Avenida Diego Portales 02, Casablanca","latitud":-33.32085,"longitud":-71.4109738,"es":"La biblioteca forma parte del conjunto cultural de Portales 02. Su programación reúne lectura y actividades culturales para la comunidad.","en":"The library forms part of the Portales 02 cultural complex. Its programme brings together reading and cultural activities for the community.","fuente":"https://municipalidadcasablanca.cl/index.php?Itemid=101&catid=14&id=50&option=com_content&view=article","fuentes_adicionales":["https://www.biblioredes.gob.cl/bibliotecas/casablanca/actividades/presentacion-de-la-tuna-de-la-universidad-de-playa-ancha"],"notas":"Coordenadaconservadadelcatálogoexistente; fuenteoficialverificadomicilioynombre. Noafirmarwifi,cargaeléctricao24hsinconfirmación."},
+    {"codigo":"tanino","nombre_es":"Restaurante Tanino","nombre_en":"Tanino Restaurant","tipo":"gastronomia","direccion":"Viña Casas del Bosque, Hijuela Nº2, Ex Fundo Santa Rosa, Casablanca","latitud":-33.3174912,"longitud":-71.4349889,"es":"El restaurante de Casas del Bosque vincula su cocina con los vinos de la viña y productos de su huerto. La atención se coordina mediante reserva.","en":"The Casas del Bosque restaurant connects its cuisine with the estate's wines and garden produce. Dining is arranged through a booking.","fuente":"https://casasdelbosque.cl/es/content/41-restaurant","notas":"Coordenadadelaccesooficialdeviña,nolevantamientodelapuertadelrestaurante. Noes 'cercano'aunaparadadelcascohistóricosiesfuera delradio delselector."}
+  ],
+  "eventos": [
+    {"codigo":"feria_navidena_2026","nombre_es":"Feria Navideña de Casablanca 2026","nombre_en":"Casablanca Christmas Fair 2026","inicio_fecha":"2026-12-11","fin_fecha":"2026-12-24","zona_horaria":"America/Santiago","hora":null,"lugar":"Plaza de Armas de Casablanca","latitud":-33.32052365,"longitud":-71.41010835,"organizador":"Oficina de Fomento Productivo, Municipalidad de Casablanca","es":"La convocatoria municipal establece una feria de emprendedores, productores locales y artesanos en la Plaza de Armas, del 11 al 24 de diciembre de 2026.","en":"The municipal announcement schedules a fair for entrepreneurs, local producers and craftspeople in Plaza de Armas from 11 to 24 December 2026.","fuente":"https://municipalidadcasablanca.cl/index.php?Itemid=372&id=60%3Aconvocatoria-emprendedores-feria-navidena-2026&option=com_phocadownload&view=category","documento_confirmacion":"Decreto Alcaldicio09523-2026BASESFERIANAVIDEÑA","estado":"confirmado_por_convocatoria_municipal","notas":"Noasignarhoras,preciooespectáculos,niheredar12–24dic10–22deunaferiaantigua2017. Representarfechascomojornadacompletasinosetienehora,noafirmar24h. Noabrirpostulacióncaducada23nov. Noautogeneraredición2027."}
+  ],
+  "descartado_o_pendiente": [
+    "La URLimcasablanca.cl/?page_id=85antesmunicipalhoydevuelvepáginaajenadeapuestas;noenlazarla.",
+    "OficinaTurismoconDirecciónactualnoresuelta:fuentesmunicipalesviejasConstitución111yÓscarBonilla;medionoviembre2026Maipú39.Crearregistrodecontactosolo cuando entidad confirme coordenadas actuales.",
+    "NoagregareventosrecurrentescomoVendimia2027oEncuentroPayadores2027sinconvocatoria oficial fechada.",
+    "Noafirmarsuperioridadbiológicadelamujerparaoler,colorearopisaruvassinestudioespecíficofiable.LainclusióndePiedadMorandéesuncasodocumentado.",
+    "Laautoguíadelmuseonoreemplazaseñaléticainteriorvalidada.NoseinventannúmerosdeQR,salasniobrasexpuestasindividuales.",
+    "NoelaborarrutasautomáticasentreprediosprivadosnisugerircaminatasporlaautopistaapartirdeunPDFantiguo.",
+    "Nomostrarabiertocerradoentiemporrealsinavisoinstitucionalvigenteyfechadocaducidad."
+  ],
+  "referencias_web_para_citar": {
+    "museo": "turn411211363view4;turn339211182view4;turn411211363view5",
+    "casasdelbosque": "turn411211363view0;turn694640838search8;turn870525736view4;turn790415233view3",
+    "emiliana": "turn411211363view1;turn870525736view5;turn737943068search46",
+    "veramonte": "turn985249331view3;turn694640838search7;turn398374266view3",
+    "bodegasre": "turn870525736view3;turn790415233view1;turn510444698view1",
+    "historia_vino": "turn339211182view1;turn892376740view0",
+    "evento": "turn870525736view1",
+    "servicios": "turn411211363view4;turn290697448search2;turn790415233view3"
+  }
+}

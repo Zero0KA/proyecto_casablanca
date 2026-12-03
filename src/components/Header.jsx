@@ -1,15 +1,18 @@
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { useRef,useState } from 'react'
+import { Link, NavLink,useLocation } from 'react-router-dom'
+import { useLanguage } from '../hooks/useLanguage'
 import { useSession } from './SessionContext'
 
-const links = [{ to: '/', label: 'Inicio', end: true }, { to: '/attractions', label: 'Atractivos' }, { to: '/routes', label: 'Rutas' }, { to: '/mapas', label: 'Mapas' }]
+const links = [{ to: '/', label: 'Inicio', end: true }, { to: '/attractions', label: 'Atractivos' }, { to: '/routes', label: 'Rutas' }]
 export default function Header() {
+  const experienceMenu=useRef(null),location=useLocation()
+  const [language,setLanguage] = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
   const [aviso, setAviso] = useState('')
   const [ocupado, setOcupado] = useState(false)
   const { usuario, cargando, error, salir, refrescar } = useSession()
   const navClass = ({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`
-  const closeMenu = () => setMenuOpen(false)
+  const closeMenu = () => {setMenuOpen(false);if(experienceMenu.current)experienceMenu.current.open=false}
   async function cerrar() {
     setOcupado(true); setAviso('')
     try { await salir(); closeMenu() }
@@ -26,6 +29,8 @@ export default function Header() {
       <button type="button" className="nav-toggle" aria-expanded={menuOpen} aria-controls="principal-nav" onClick={() => setMenuOpen(value => !value)}>{menuOpen ? 'Cerrar menú' : 'Menú'}</button>
       <nav id="principal-nav" className={`site-nav${menuOpen ? ' is-open' : ''}`} aria-label="Navegación principal" onKeyDown={event => { if (event.key === 'Escape') { closeMenu(); document.querySelector('.nav-toggle')?.focus() } }}>
         {links.map(link => <NavLink key={link.to} to={link.to} end={link.end} className={navClass} onClick={closeMenu}>{link.label}</NavLink>)}
+        <details ref={experienceMenu} className={`experience-menu${['/enoturismo','/agenda','/attractions/79e650f2-a038-5ac3-90b4-fe77e5a8fd6d'].includes(location.pathname) ? ' is-active' : ''}`}><summary>Experiencias</summary><div><NavLink to="/museo" onClick={closeMenu}>Museo</NavLink><NavLink to="/enoturismo" onClick={closeMenu}>Enoturismo</NavLink><NavLink to="/agenda" onClick={closeMenu}>Agenda</NavLink></div></details>
+        <label className="language-control"><span className="sr-only">Idioma del contenido</span><select value={language} onChange={e=>setLanguage(e.target.value)} aria-label="Idioma del contenido"><option value="es">Español</option><option value="en">English</option></select></label>
         {cargando ? <span className="nav-session-status" role="status">Comprobando cuenta…</span> : usuario ? <>
           <NavLink to="/profile" className={navClass} onClick={closeMenu}>Mi cuenta</NavLink>
           {usuario.administrador === true && <NavLink to="/admin" className={navClass} onClick={closeMenu}>Administración</NavLink>}

@@ -48,7 +48,7 @@ export default function Register() {
     setError(''); setMensaje('')
     if (datos.password !== datos.confirmacion) { setError('Las contraseñas no coinciden.'); return }
     if (Array.from(datos.password).length < 8 || Array.from(datos.password).length > 128 || !datos.password.trim()) { setError('La contraseña debe tener entre 8 y 128 caracteres.'); return }
-    if (!datos.edad.trim()) { setError('Indica tu edad.'); return }
+    if (!datos.edad.trim()) { setError('La edad es obligatoria.'); return }
     setOcupado(true)
     try {
       const respuesta = await fetchApi(`${API}/registro`, {
@@ -82,7 +82,7 @@ export default function Register() {
           <small id="regla-password">Entre 8 y 128 caracteres.</small>
           <label>Repetir contraseña<input name="confirmacion" type="password" value={datos.confirmacion} onChange={cambiar} required minLength={8} maxLength={128} autoComplete="new-password" /></label>
           <div className="registro-fila">
-            <label>Edad declarada<input name="edad" type="number" min="0" max="120" step="1" value={datos.edad} onChange={cambiar} required /></label>
+            <label>Edad declarada<input name="edad" type="number" min="18" max="90" step="1" value={datos.edad} onChange={cambiar} required /></label>
             <label>Nacionalidad<select name="nacionalidad_codigo" value={datos.nacionalidad_codigo} onChange={cambiar} required><option value="">Selecciona una opción</option>{paises.map(pais => <option key={pais.codigo} value={pais.codigo}>{pais.nombre_es}</option>)}</select></label>
           </div>
           <label>Género<select name="genero_codigo" value={datos.genero_codigo} onChange={cambiar}>

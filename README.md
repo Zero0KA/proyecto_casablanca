@@ -1,16 +1,19 @@
 # Casablanca
 
-Aplicación turística con React/Vite, API Node/Express y PostgreSQL/PostGIS.
+Plataforma turística con React/Vite, API Node/Express y PostgreSQL/PostGIS.
 
-**Actualización del 19/11/2026:** Inicio, atractivos, categorías visibles, rutas y mapas consultan el mismo catálogo de PostgreSQL. La administración conserva el CRUD y permite abrir una vista previa privada. Solo el contenido publicado aparece al visitante; los borradores no se publican automáticamente.
+La actualización del 30/11/2026 incorpora contenido patrimonial bilingüe, museo con autoguía, enoturismo, agenda, servicios cercanos y administración integrada. El catálogo público y los mapas siguen consultando PostgreSQL.
 
-La BD y sus UUID se conservan. Esta actualización no agrega tablas ni funciones SQL y no necesita una migración nueva. Se presupone instalada la ampliación administrativa anterior. El instalador completo continúa reservado para una BD vacía.
+**BD existente:** respaldo previo y ejecución de `bd/actualizar_2026_11_30.sql`. La base no se elimina ni se recrea.
 
-- [Ejecución e integración](LEEME_INTEGRACION.md).
-- [Catálogo conectado y aplicación del paquete](docs/CATALOGO_CONECTADO.md).
-- [Administración y reglas de conservación](docs/ADMIN_CONTENIDOS.md).
-- [Mapa e ilustración](docs/MAPA_CASCO_HISTORICO.md).
-- [Ubicaciones y referencias pendientes](docs/UBICACIONES_CASCO_HISTORICO.md).
-- [Pruebas de esta entrega](docs/RESULTADOS_CATALOGO_CONECTADO.md).
+**BD nueva:** `bd/casablanca_instalador_actualizado.sql`, con estructura, contenido inicial publicado y cero cuentas.
 
-Para comprobar el código en Windows: `verificar-proyecto.cmd`. Para trabajar localmente: `iniciar-demo.cmd`. Para compartir desde Pages: guardar y subir primero el código y después ejecutar `iniciar-publicacion.cmd`.
+- [Cambios y funcionamiento](docs/CAMBIOS_2026_11_30.md).
+- [Aplicación de la actualización](docs/APLICAR_ACTUALIZACION.md).
+- [Modelo de datos actualizado](docs/MODELO_ACTUALIZADO.md).
+- [Reglas administrativas](docs/ADMIN_CONTENIDOS.md).
+- [Mapas y precisión](docs/MAPA_CASCO_HISTORICO.md).
+- [Coordenadas y fuentes](docs/UBICACIONES_CASCO_HISTORICO.md).
+- [Pruebas](docs/RESULTADOS_ACTUALIZACION_2026_11_30.md).
+
+`iniciar-demo.cmd` abre la prueba local. `verificar-proyecto.cmd` comprueba el código sin modificar la BD. La publicación utiliza el repositorio Git, un commit y push previos e `iniciar-publicacion.cmd`. El archivo privado `backend/.env` no se incluye en la entrega.

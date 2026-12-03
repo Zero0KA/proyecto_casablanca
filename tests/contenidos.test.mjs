@@ -18,14 +18,14 @@ test('El mapa distingue doce referencias, siete cartográficas y cinco aproximad
 test('La carga inicial conserva identidades, relaciones y el orden del folleto', async () => {
   const catalog = JSON.parse(await readFile(new URL('../bd/catalogo_inicial.json',import.meta.url),'utf8'))
   const route = catalog.rutas.find(r=>r.local_id===2)
-  assert.equal(catalog.atractivos.length,6);assert.equal(catalog.rutas.length,3)
+  assert.equal(catalog.atractivos.length,10);assert.equal(catalog.rutas.length,3)
   assert.equal(catalog.rutas.reduce((n,r)=>n+r.paradas.length,0),14)
   assert.deepEqual(route.paradas.map(p=>p.key),historicRoute.stops.map(p=>p.key))
   assert.equal(new Set(catalog.rutas.flatMap(r=>r.paradas.map(p=>p.id))).size,14)
   for (const p of route.paradas) {
     const geo = historicRoute.stops.find(s=>s.key===p.key).coordinates
-    assert.equal(p.latitud,geo.accuracy==='cartographic'?geo.latitude:null)
-    assert.equal(p.longitud,geo.accuracy==='cartographic'?geo.longitude:null)
+    assert.equal(p.latitud,geo.latitude)
+    assert.equal(p.longitud,geo.longitude)
     if (p.atractivo_id) assert.ok(catalog.atractivos.some(a=>a.id===p.atractivo_id))
   }
 })

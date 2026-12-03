@@ -1,0 +1,22 @@
+{
+  "fecha": "2026-11-30T07:52:14.797Z",
+  "entorno": {
+    "postgres": "PostgreSQL 17.11 (Debian 17.11-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "postgis": "POSTGIS=\"3.5.2 dea6d0a\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.13.1-CAPI-1.19.2\" PROJ=\"9.6.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/home/agent/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.5.1) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\""
+  },
+  "casos": [
+    "Instalación nueva: 10 fichas y 3 rutas publicadas, 10 informaciones de visita, 2 servicios y agenda confirmada",
+    "Doce paradas geográficas: cinco referencias de sector explícitas; duraciones 60/120/60",
+    "Museo y cuatro viñas consultables sin sesión y sin datos privados",
+    "Sin sesión y turistas no administran; el rol API no lee directamente las cuatro tablas nuevas",
+    "Evento: creación, publicación, archivo y eliminación; el intento SQL permanece texto",
+    "Servicio: visibilidad, coordenadas obligatorias para el mapa, edición y borrado",
+    "Cierre temporal conserva la ficha publicada y permite consulta de avisos con vigencia",
+    "Ficha e información de visita se guardan juntas; un dato inválido no deja cambios parciales",
+    "Registro: 17 y 91 rechazados; 18 y 90 conservados, sin activación ni administrador automático",
+    "Las funciones SQL también rechazan fechas, protocolos y campos indebidos al omitir la API",
+    "Publicación fallida explica que falta duración, sin mensaje genérico ni datos internos",
+    "Reaplicar actualización conserva el catálogo y las ediciones administrativas posteriores",
+    "GitHub Pages: consulta pública y Bearer administrativo funcionan con los nuevos módulos"
+  ]
+}

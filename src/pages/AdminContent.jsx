@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { apiFetch } from '../components/SessionContext'
+import VisitFields from '../components/VisitFields'
+import { newVisit,cleanVisit } from '../data/visitForm'
 import ContentFields from '../components/ContentFields'
 import { contentPayload, newContent } from '../data/contentForm'
 import './AdminContent.css'
@@ -33,7 +35,7 @@ export default function AdminContent({ kind = 'atractivo' }) {
   const formOpen = form !== null
   useEffect(() => { if (formOpen) formTitle.current?.focus() },[editing,formOpen])
   function refresh() { setLoading(true); setRevision(value => value + 1) }
-  function open(row) { setError(''); setNotice(''); setEditing(row?.[key] || null); setForm(row ? { ...newContent(kind), ...structuredClone(row),englishExists:Boolean(row.traducciones.en.nombre || row.traducciones.en.descripcion) } : { ...newContent(kind),orden:rows.length + 1 }) }
+  function open(row) { setError(''); setNotice(''); setEditing(row?.[key] || null); setForm(row ? { ...newContent(kind), ...structuredClone(row),visita:row.visita ? cleanVisit(row.visita) : newVisit(),englishExists:Boolean(row.traducciones.en.nombre || row.traducciones.en.descripcion) } : { ...newContent(kind),visita:newVisit(),orden:rows.length + 1 }) }
   async function run(task,message) {
     if (requestBusy.current) return
     requestBusy.current = true; setBusy(true); setError(''); setNotice('')
@@ -66,13 +68,13 @@ export default function AdminContent({ kind = 'atractivo' }) {
   const normalize = value => (value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
   const visible = rows.filter(row => normalize(`${row.nombre || ''} ${row.estado || ''}`).includes(normalize(query.trim())))
   return <section className="page admin-content-panel">
-    <Link className="home-link" to={kind === 'parada' ? '/admin/rutas' : '/admin'}>← {kind === 'parada' ? 'Volver a rutas' : 'Volver a administración'}</Link>
-    <header className="page-heading"><p className="page-eyebrow">GESTIÓN DE CONTENIDO</p><h1>{kind === 'parada' ? `Paradas de ${routeName || 'la ruta'}` : `Administrar ${plural}`}</h1><p className="page-intro">{kind === 'parada' ? 'Edita los lugares y su orden en el recorrido.' : `Consulta, crea y actualiza ${plural}.`}</p>{kind === 'parada' && routeState && <p className="content-route-state">Ruta: <strong>{routeState}</strong></p>}</header>
-    <nav className="content-admin-nav" aria-label="Administración de contenido"><Link to="/admin/atractivos" aria-current={kind === 'atractivo' ? 'page' : undefined}>Atractivos</Link><Link to="/admin/rutas" aria-current={kind !== 'atractivo' ? 'page' : undefined}>Rutas</Link><Link to="/admin/categories">Categorías</Link></nav>
+    {kind === 'parada' && <Link className="home-link" to="/admin/rutas">Volver a rutas</Link>}
+    <header className="page-heading"><p className="page-eyebrow">GESTIÓN DE CONTENIDO</p><h1>{kind === 'parada' ? `Paradas de ${routeName || 'la ruta'}` : `Administrar ${plural}`}</h1><p className="page-intro">{kind === 'parada' ? 'Gestión de los lugares y su orden en el recorrido.' : `Gestión de ${plural}.`}</p>{kind === 'parada' && routeState && <p className="content-route-state">Ruta: <strong>{routeState}</strong></p>}</header>
+
     <div className="content-admin-toolbar"><label>Buscar {plural}<input type="search" value={query} maxLength={200} onChange={event => setQuery(event.target.value)} /></label><div className="content-toolbar-actions"><Link className="btn btn-outline" to={kind === 'atractivo' ? '/attractions?vista_previa=1' : kind === 'parada' ? `/routes/${routeId}?vista_previa=1` : '/routes?vista_previa=1'}>Vista previa</Link><button className="btn btn-primary" type="button" disabled={busy || loading} onClick={() => open(null)}>Crear {singular}</button>{kind !== 'parada' && <button className="btn btn-outline" type="button" disabled={busy || loading} onClick={populate}>Agregar catálogo inicial</button>}</div></div>
     {error && <div className="cuenta-error" role="alert"><p>{error}</p><button className="btn btn-outline" type="button" disabled={busy} onClick={() => { setError(''); refresh() }}>Actualizar listado</button></div>}
     {notice && <p className="content-success" role="status">{notice}</p>}
-    {form && <form className="content-edit-form" onSubmit={save}><h2 ref={formTitle} tabIndex={-1}>{editing ? `Editar ${singular}` : `Crear ${singular}`}</h2><fieldset disabled={busy}><ContentFields form={form} setForm={setForm} kind={kind} categories={categories} attractions={attractions} stopCount={rows.length} editing={Boolean(editing)} /><div className="content-form-actions"><button className="btn btn-primary" type="submit">{busy ? 'Guardando…' : 'Guardar'}</button><button className="btn btn-outline" type="button" onClick={() => { setForm(null); setEditing(null) }}>Cancelar</button></div></fieldset></form>}
+    {form && <form className="content-edit-form" onSubmit={save}><h2 ref={formTitle} tabIndex={-1}>{editing ? `Editar ${singular}` : `Crear ${singular}`}</h2><fieldset disabled={busy}><ContentFields form={form} setForm={setForm} kind={kind} categories={categories} attractions={attractions} stopCount={rows.length} editing={Boolean(editing)} />{kind === 'atractivo' && <VisitFields value={form.visita} onChange={visita=>setForm(current=>({...current,visita}))}/>}<div className="content-form-actions"><button className="btn btn-primary" type="submit">{busy ? 'Guardando…' : 'Guardar'}</button><button className="btn btn-outline" type="button" onClick={() => { setForm(null); setEditing(null) }}>Cancelar</button></div></fieldset></form>}
     {loading && <p role="status">Cargando {plural}…</p>}
     {!loading && !visible.length && <p>No hay {plural} que coincidan con la consulta.</p>}
     {visible.length > 0 && <div className="content-table-wrap"><table className="content-table"><caption className="content-sr-only">{title} disponibles para administrar</caption><thead><tr>{kind === 'parada' && <th scope="col">Orden</th>}<th scope="col">Nombre</th>{kind !== 'parada' && <th scope="col">Estado</th>}<th scope="col">{kind === 'ruta' ? 'Duración' : 'Ubicación'}</th><th scope="col">Acciones</th></tr></thead><tbody>{visible.map(row => <tr key={row[key]}>

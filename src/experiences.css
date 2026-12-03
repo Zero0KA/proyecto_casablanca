@@ -1,0 +1,142 @@
+/* Extiende la identidad existente: fondo claro, verde patrimonial y acentos burdeos. */
+:root { --experience-ink:#202c25; --experience-wine:#762e40; --experience-line:#d7ddca; }
+.page p { line-height:1.7; }
+.page label,.page input,.page textarea,.page select,.page button { font-size:1rem; }
+.page label { font-size:.9rem; }
+.page input,.page textarea,.page select { max-width:100%; }
+button,a,input,select,textarea,summary { touch-action:manipulation; }
+:focus-visible { outline:3px solid #9d364d; outline-offset:4px; }
+.experience-menu { position:relative; }
+.experience-menu>summary { cursor:pointer; list-style:none; min-height:44px; display:flex; align-items:center; padding:8px 10px; font-size:.9rem; border-radius:6px; color:#283b2c; }
+.experience-menu>summary::-webkit-details-marker { display:none; }
+.experience-menu>summary::after { content:''; width:7px; height:7px; border-right:1.5px solid; border-bottom:1.5px solid; transform:rotate(45deg); margin-left:10px; margin-top:-4px; }
+.experience-menu[open]>summary { background:#e6eadc; }
+.experience-menu>div { position:absolute; right:0; top:calc(100% + 8px); width:200px; padding:8px; border:1px solid var(--experience-line); border-radius:12px; background:#fffdf7; box-shadow:0 12px 30px #24322520; z-index:1100; }
+.experience-menu a { display:block; padding:12px 14px; border-radius:8px; color:#253b2c; text-decoration:none; }
+.experience-menu a:hover,.experience-menu a.active { background:#ecefe3; }
+.language-control select { background:transparent; border:1px solid #d1d6c6; border-radius:7px; padding:8px 12px; min-height:44px; color:#29382c; font-size:.85rem; }
+.admin-workspace-nav { display:flex; gap:8px; flex-wrap:wrap; max-width:1280px; margin:24px auto 0; padding:0 28px 18px; border-bottom:1px solid var(--experience-line); }
+.admin-workspace-nav a { color:#345039; padding:11px 16px; border-radius:30px; text-decoration:none; font-size:.92rem; min-height:44px; }
+.admin-workspace-nav a.active { background:var(--experience-wine); color:white; }
+.home-place-copy p,.attraction-card .card-body>p,.route-overview-copy>p { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.home-place-number { display:none; }
+.welcome-description { max-width:650px; }
+.visit-information { max-width:1000px; margin:30px auto; display:grid; gap:32px; color:var(--experience-ink); }
+.visit-information h2,.nearby-services h2,.wine-stories h2,.visitor-practical h2 { font:400 clamp(1.65rem,3vw,2.1rem)/1.2 Georgia,serif; color:#28442f; }
+.visit-information p { max-width:82ch; }
+.practical-info { background:#f2f1e8; border-left:4px solid #587754; padding:24px 28px; border-radius:0 12px 12px 0; }
+.visit-notice { background:#f5edd7; border:1px solid #b8a470; border-radius:10px; padding:18px 22px; margin:16px 0; }
+.visit-notice.is-closed { border-color:#a3474c; background:#fae9e7; }
+.visit-notice p { margin:8px 0; }
+.visit-notice strong { color:#6d2637; }
+.narration-control { display:grid; gap:10px; }
+.narration-control small { max-width:75ch; color:#4e5b50; font-size:.85rem; line-height:1.6; }
+.narration-buttons { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.narration-control audio { width:min(100%,470px); }
+.audio-error { padding:12px 16px; border-left:3px solid #9d364d; background:#fff2ed; }
+.content-sources { border-top:1px solid var(--experience-line); padding-top:18px; font-size:.9rem; }
+.content-sources summary { cursor:pointer; min-height:36px; }
+.content-sources ul { padding-left:22px; line-height:1.8; }
+.content-sources a { overflow-wrap:anywhere; color:#3f6347; }
+.museum-guide { padding:30px; border:1px solid var(--experience-line); border-radius:16px; background:#fffdf7; }
+.guide-tabs,.agenda-filter { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0; }
+.guide-tabs button,.agenda-filter button { min-height:44px; border:1px solid #b6c0a8; border-radius:24px; padding:10px 18px; background:transparent; color:#2e4935; cursor:pointer; }
+.guide-tabs button[aria-pressed=true],.agenda-filter button[aria-pressed=true] { color:#fff; background:#315442; border-color:#315442; }
+.guide-copy { padding-top:12px; }
+.guide-copy h3 { font:400 1.6rem Georgia,serif; }
+.experience-heading { display:grid; grid-template-columns:1.4fr 1fr; align-items:center; gap:50px; padding:24px 0 50px; }
+.experience-heading h1 { font:400 clamp(2.5rem,4.3vw,4rem)/1.08 Georgia,serif; letter-spacing:-.04em; color:#263e2c; }
+.experience-heading img { width:100%; height:auto; border-radius:22px; }
+.section-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin:30px 0 24px; }
+.section-heading label { display:flex; gap:12px; align-items:center; }
+.winery-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.winery-card { background:#fffdf7; border:1px solid var(--experience-line); border-radius:16px; padding:30px; display:flex; flex-direction:column; align-items:flex-start; }
+.winery-card h3 { font:400 1.8rem Georgia,serif; color:#2c4432; margin:8px 0; }
+.winery-card .home-link { margin-top:auto; padding-top:12px; }
+.wine-card-icon { font-size:2.6rem; color:#793448; line-height:1; }
+.wine-stories { margin:55px 0; display:grid; grid-template-columns:1fr 1fr; gap:20px 40px; }
+.wine-stories>h2 { grid-column:1/-1; }
+.wine-stories article { border-top:2px solid #a2b196; padding-top:18px; }
+.wine-stories h3 { font:400 1.5rem Georgia,serif; }
+.wine-stories a,.event-actions a { color:#6b2638; }
+.visitor-practical { background:#e9eddf; border-radius:16px; padding:28px; }
+.events-list { display:grid; gap:22px; margin-top:32px; }
+.event-card { display:grid; grid-template-columns:230px minmax(0,1fr); gap:28px; padding:30px; border:1px solid var(--experience-line); background:#fffdf7; border-radius:16px; }
+.event-date { display:flex; flex-direction:column; gap:10px; padding:15px 20px 15px 0; border-right:1px solid var(--experience-line); color:#752d40; font-weight:600; }
+.event-card h2 { font:400 1.8rem Georgia,serif; margin:0 0 14px; color:#2d4534; }
+.event-actions { display:flex; gap:24px; flex-wrap:wrap; }
+.route-host { margin:30px 0; border:1px solid #cbd4bd; background:#eef0e4; border-radius:16px; padding:18px 24px; }
+.route-host-heading { display:flex; align-items:center; gap:18px; }
+.route-host-heading>div { flex:1; }
+.route-host h2 { font:400 1.5rem Georgia,serif; margin:5px 0; color:#28462f; }
+.host-portrait { width:72px; height:80px; flex-shrink:0; }
+.route-host-copy { padding:0 0 5px 90px; max-width:850px; }
+.route-host-copy .narration-control { margin-top:18px; }
+.nearby-services { max-width:1000px; margin:42px auto; }
+.nearby-services select { padding:9px 16px; border:1px solid #b9c6ac; border-radius:8px; background:#fffdf8; }
+.nearby-services ul { list-style:none; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.nearby-services li { padding:22px; background:#fffdf8; border:1px solid var(--experience-line); border-radius:12px; }
+.nearby-services li>div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+.nearby-services li span { font-size:.85rem; color:#596451; }
+.nearby-services li a { color:#6e2f40; }
+.nearby-map-toolbar { display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:12px 0 20px; }
+.nearby-map-toolbar label { display:flex; gap:10px; align-items:center; }
+.service-map-pin { background:none; }
+.service-map-pin span { display:grid; place-items:center; width:28px; height:28px; border:3px solid white; border-radius:7px; background:#315f7a; color:white; font-size:16px; box-shadow:0 2px 7px #0004; }
+.geo-stop-steps { display:flex; gap:12px; flex-wrap:wrap; margin-top:20px; }
+.visit-editor { margin-top:32px; border-top:1px solid #cbd3bd; padding-top:26px; }
+.visit-editor>h3 { font:400 1.6rem Georgia,serif; }
+.visit-editor h4 { font:400 1.2rem Georgia,serif; margin:10px 0; }
+.editor-disclosure { padding:18px 0; border-top:1px solid #d1d8c3; }
+.editor-disclosure summary { cursor:pointer; padding:10px 0; min-height:44px; font-weight:600; }
+.editor-disclosure[open] summary { margin-bottom:16px; }
+.editor-disclosure small { display:block; font-size:.85rem; padding:10px 0; }
+.guide-editor-section { padding:20px; border:1px solid #ccd4bf!important; border-radius:12px; margin:18px 0; }
+.source-editor { display:grid; grid-template-columns:1fr 1.4fr auto; align-items:end; gap:14px; padding:15px 0; }
+.source-editor button { margin-bottom:8px; }
+.experience-admin-list { display:grid; gap:16px; margin-top:25px; }
+.experience-admin-list article { display:flex; align-items:center; justify-content:space-between; gap:25px; padding:22px; background:#fffdf7; border:1px solid #d1d9c2; border-radius:12px; }
+.experience-admin-list h2 { font:400 1.4rem Georgia,serif; }
+.content-row-actions { gap:12px; }
+.content-row-actions .btn { margin:0; min-height:44px; }
+.content-table td:last-child { min-width:300px; }
+.content-language input,.content-language textarea { background:#fffef9; }
+.coordinate-marker { background:transparent; }
+.coordinate-marker span { display:block; width:24px; height:24px; border:3px solid white; border-radius:50%; background:#bc202b; box-shadow:0 2px 7px #0006; }
+.coordinate-picker { border:1px solid #d1d7c4; border-radius:12px; padding:15px; overflow:hidden; }
+.historic-stop-pin.is-selected .historic-stop-disc { fill:#c02026; }
+.historic-stop-pin.is-selected .historic-stop-halo { fill:#c0202626;stroke:#c02026; }
+@media(max-width:1160px) {
+ .refreshed-header .header-inner { gap:16px; }
+ .refreshed-header .site-nav { gap:5px; }
+ .refreshed-header .nav-link { font-size:.85rem; padding:9px 8px; }
+ .refreshed-header .brand-name { font-size:1.55rem; }
+ .language-control select { max-width:92px; }
+}
+@media(max-width:800px) {
+ .experience-heading { grid-template-columns:1fr; gap:25px; }
+ .experience-heading img { max-height:260px; object-fit:cover; }
+ .winery-grid,.wine-stories,.nearby-services ul { grid-template-columns:1fr; }
+ .event-card { grid-template-columns:1fr; gap:20px; padding:24px; }
+ .event-date { border-right:0; border-bottom:1px solid #d7ddca; padding:0 0 18px; }
+ .source-editor { grid-template-columns:1fr; gap:0; }
+ .route-host-copy { padding-left:0; }
+ .route-host-heading { flex-wrap:wrap; }
+ .route-host-heading .btn { margin-left:auto; }
+ .experience-admin-list article { align-items:flex-start; flex-direction:column; }
+ .admin-workspace-nav { padding-left:16px; padding-right:16px; }
+ .admin-workspace-nav a { padding:10px 13px; }
+ .experience-menu>div { position:static; width:100%; margin-top:8px; box-shadow:none; }
+ .museum-guide { padding:22px; }
+}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:0s!important; transition-duration:0s!important; } }
+
+.experience-menu.is-active>summary { color:#782e40;box-shadow:inset 0 -2px 0 #782e40; }
+/* Contraste del menú añadido sobre el encabezado verde existente. */
+.sr-only { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
+.refreshed-header .experience-menu>summary { color:#f2eddf; }
+.refreshed-header .experience-menu.is-active>summary { color:#e5d29b; box-shadow:inset 0 -2px 0 #d9bd73; }
+.refreshed-header .experience-menu[open]>summary { color:#243d2d; }
+.refreshed-header .language-control select { color:#f2eddf; border-color:#bdc7b6; background:#1c3b2d; }
+.refreshed-header .language-control option { color:#22372a; background:#fffdf7; }
+@media(max-width:1000px) { .refreshed-header .language-control { width:100%; }.refreshed-header .language-control select { max-width:none; width:100%; } }

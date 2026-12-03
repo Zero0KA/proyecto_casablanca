@@ -21,7 +21,7 @@ function validarRegistro(body) {
   if (longitud(body.password) < 8 || longitud(body.password) > 128 || !body.password.trim()) {
     throw new Error('La contraseña debe tener entre 8 y 128 caracteres. Puedes usar una frase.');
   }
-  if (!Number.isInteger(body.edad) || body.edad < 0 || body.edad > 120) throw new Error('La edad debe ser un entero entre 0 y 120.');
+  if (!Number.isInteger(body.edad) || body.edad < 18 || body.edad > 90) throw new Error('La edad debe ser un entero entre 18 y 90.');
   if (!/^[A-Z]{2}$/.test(nacionalidad)) throw new Error('Selecciona una nacionalidad del catálogo.');
   if (!generos.has(genero)) throw new Error('Selecciona una opción de género válida.');
   if (body.genero_detalle != null && typeof body.genero_detalle !== 'string') throw new Error('El detalle de género debe ser texto.');
@@ -66,7 +66,7 @@ function crearRouterRegistro(pool) {
       ) AS usuario_id`, [datos.email, hash, datos.nombre, datos.edad, datos.nacionalidad, datos.genero, datos.detalle]);
       return res.status(201).json({
         usuario_id: rows[0].usuario_id, estado: 'pendiente',
-        mensaje: 'Registro guardado. La cuenta está pendiente de verificar el correo; todavía no se ha enviado un mensaje de verificación.',
+        mensaje: 'Registro guardado. La cuenta está pendiente de activación.',
       });
     } catch (error) {
       console.error('Error de registro:', error.code || 'sin código');

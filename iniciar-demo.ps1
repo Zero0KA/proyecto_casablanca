@@ -88,7 +88,7 @@ try {
     if ($null -eq $Estado) {
         throw 'La API no respondio. Revisa API, PostgreSQL y backend/.env. Si 3001 pertenece a una API antigua, detenla con Ctrl+C antes de repetir.'
     }
-    if ($Estado.conectado -ne $true -or $Estado.servicio -ne 'casablanca-api' -or $Estado.version -ne '2026-11-19') {
+    if ($Estado.conectado -ne $true -or $Estado.servicio -ne 'casablanca-api' -or $Estado.version -ne '2026-11-30') {
         throw 'La API existente no corresponde a esta version. Deten la API anterior e inicia nuevamente.'
     }
     Write-Host 'API actualizada y base de datos conectada.' -ForegroundColor Green
@@ -113,7 +113,7 @@ try {
     if (-not $Listo) { throw 'FRONT no termino de iniciar. Revisa la ventana FRONT y vite.config.js.' }
     # Comprueba tambien el proxy, no solo que Vite entregue una pagina.
     $PorProxy = Invoke-RestMethod -Uri ($BaseFront + 'api/salud') -TimeoutSec 5
-    if ($PorProxy.conectado -ne $true -or $PorProxy.servicio -ne 'casablanca-api' -or $PorProxy.version -ne '2026-11-19') {
+    if ($PorProxy.conectado -ne $true -or $PorProxy.servicio -ne 'casablanca-api' -or $PorProxy.version -ne '2026-11-30') {
         throw 'La comprobacion a traves de Vite no coincide con la API actual. Revisa su proxy.'
     }
     $Catalogo = Invoke-RestMethod -Uri ($BaseFront + 'api/catalogo') -TimeoutSec 12

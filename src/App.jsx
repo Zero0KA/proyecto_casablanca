@@ -3,6 +3,10 @@ import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-do
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
+import Enotourism from './pages/Enotourism'
+import Agenda from './pages/Agenda'
+import AdminExperience from './pages/AdminExperience'
+import AdminNav from './components/AdminNav'
 import MapPage from './pages/MapPage'
 import InteractiveMaps from './pages/InteractiveMaps'
 import AttractionDetail from './pages/AttractionDetail'
@@ -24,13 +28,14 @@ import './App.css'
 import './integration.css'
 import './refresh.css'
 import './catalog.css'
+import './experiences.css'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-    const titles = { '/': 'Descubre Casablanca', '/attractions': 'Atractivos', '/routes': 'Rutas', '/map': 'Mapa', '/mapas': 'Mapas interactivos', '/mapas/casco-historico': 'Mapa del Casco Histórico', '/login': 'Iniciar sesión', '/register': 'Crear cuenta', '/profile': 'Mi cuenta', '/admin': 'Administración', '/admin/users': 'Cuentas', '/admin/categories': 'Categorías', '/admin/atractivos': 'Administrar atractivos', '/admin/rutas': 'Administrar rutas' }
+    const titles = { '/': 'Descubre Casablanca', '/attractions': 'Atractivos', '/routes': 'Rutas', '/map': 'Mapa', '/mapas': 'Mapas interactivos', '/mapas/casco-historico': 'Mapa del Casco Histórico', '/login': 'Iniciar sesión', '/register': 'Crear cuenta', '/enoturismo':'Enoturismo','/agenda':'Agenda','/profile': 'Mi cuenta', '/admin': 'Administración', '/admin/users': 'Cuentas', '/admin/categories': 'Categorías', '/admin/atractivos': 'Administrar atractivos', '/admin/rutas': 'Administrar rutas' }
     document.title = `${titles[pathname] || 'Explora Casablanca'} · Casablanca Turismo`
   }, [pathname])
 
@@ -43,8 +48,14 @@ function App() {
       <ScrollToTop />
       <Header />
       <main className="app-main" id="contenido" tabIndex={-1}>
+        <AdminNav />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/museo" element={<Navigate to="/attractions/79e650f2-a038-5ac3-90b4-fe77e5a8fd6d" replace />} />
+          <Route path="/enoturismo" element={<Enotourism />} />
+          <Route path="/agenda" element={<Agenda />} />
+          <Route path="/admin/agenda" element={<RequireSession admin><AdminExperience key="eventos" kind="eventos" /></RequireSession>} />
+          <Route path="/admin/servicios" element={<RequireSession admin><AdminExperience key="servicios" kind="servicios" /></RequireSession>} />
           <Route path="/map" element={<LegacyMap />} />
           <Route path="/mapas" element={<InteractiveMaps />} />
           <Route path="/mapas/casco-historico" element={<MapPage />} />

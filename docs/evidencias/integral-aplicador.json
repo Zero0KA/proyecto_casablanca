@@ -1,0 +1,9 @@
+{
+  "casos": [
+    "Copia íntegra en carpeta con espacios; respaldo; .env, Git y API pública conservados",
+    "Segunda aplicación sin copias ni cambios adicionales",
+    "Conflicto local detiene toda la copia antes de sustituir archivos",
+    "Una carpeta ajena al proyecto es rechazada",
+    "Enlace simbólico no permite escribir fuera del destino"
+  ]
+}

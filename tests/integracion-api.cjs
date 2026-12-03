@@ -20,9 +20,9 @@ if(require.main===module) withDatabase(async({pool,name,port,host,user,password}
   await req('GET','/admin/atractivos',undefined,401,null);record('Sin sesión: administración rechazada');
   for(const url of ['/admin/atractivos','/admin/rutas','/admin/catalogo-inicial'])await req(url.includes('catalogo')?'POST':'GET',url,url.includes('catalogo')?{confirmacion:true}:undefined,403,'turista');record('Turista: listado y población administrativos rechazados');
   await assert.rejects(dbApi.query("INSERT INTO public.ruta(estado) VALUES('borrador')"),{code:'42501'});await assert.rejects(dbApi.query('SELECT * FROM public.sesion_usuario'),{code:'42501'});record('Rol API: sin escritura directa ni lectura de tokens');
-  assert.deepEqual(await req('POST','/admin/catalogo-inicial',{confirmacion:true}),{atractivos_creados:6,rutas_creadas:3,paradas_creadas:14});record('Carga inicial real: 6 atractivos, 3 rutas, 14 paradas');
+  assert.deepEqual(await req('POST','/admin/catalogo-inicial',{confirmacion:true}),{atractivos_creados:10,rutas_creadas:3,paradas_creadas:14});record('Carga inicial real: 10 atractivos, 3 rutas, 14 paradas');
   assert.deepEqual(await req('POST','/admin/catalogo-inicial',{confirmacion:true}),{atractivos_creados:0,rutas_creadas:0,paradas_creadas:0});record('Segunda carga: cero duplicados');
-  const seeded=(await req('GET','/admin/rutas')).rutas,casco=seeded.find(r=>r.nombre==='Casco Histórico');assert(seeded.every(r=>r.estado==='borrador'&&r.duracion_estimada_minutos==null));assert.equal((await req('GET',`/admin/rutas/${casco.ruta_id}/paradas`)).paradas.length,12);record('Semilla: borradores, duraciones sin inventar y doce paradas de Casco');
+  const seeded=(await req('GET','/admin/rutas')).rutas,casco=seeded.find(r=>r.nombre==='Casco Histórico');assert(seeded.every(r=>r.estado==='borrador'&&[60,120].includes(r.duracion_estimada_minutos)));assert.equal((await req('GET',`/admin/rutas/${casco.ruta_id}/paradas`)).paradas.length,12);record('Semilla: borradores, duraciones estimadas de 60/120 min y doce paradas de Casco');
   const empty=(await pool.query('SELECT count(*)::int AS n FROM public.atractivo')).rows[0].n;
   const invalids=[content('atractivo',{latitud:91}),content('atractivo',{longitud:null}),content('atractivo',{estado:'publicado'}),content('atractivo',{categoria_ids:[['00000000-0000-0000-0000-000000000000']]}),content('atractivo',{imagen_principal:'javascript:alert(1)'}),content('atractivo',{traducciones:{es:{nombre:'A',descripcion:'   '}}})];for(const input of invalids)await req('POST','/admin/atractivos',input,400);
   assert.equal((await pool.query('SELECT count(*)::int AS n FROM public.atractivo')).rows[0].n,empty);record('Validación: coordenadas, campos extra, UUID, imagen y texto incorrectos rechazados sin altas parciales');
@@ -55,3 +55,5 @@ if(require.main===module) withDatabase(async({pool,name,port,host,user,password}
 // RESULTADO DOCUMENTADO 30/10/2026: 27 grupos correctos con BD/API reales; BD y rol temporales eliminados.
 
 // REPETICION 19/11/2026: 27 grupos correctos, 0 fallos; PostgreSQL 17.11/PostGIS 3.5.2 reales; BD y rol temporales eliminados.
+
+// RESULTADO 30/11/2026: 27 grupos correctos; 0 fallos; BD y rol temporales eliminados.

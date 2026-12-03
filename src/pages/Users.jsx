@@ -45,7 +45,7 @@ export default function Users() {
       setMensaje('Cuenta habilitada.');setRevision(v=>v+1)
     }catch(fallo){setError(fallo.message)}finally{setOcupado(false)}
   }
-  return <section className="page usuarios-panel"><h1>Administración de cuentas</h1><p>Lista y bloquea cuentas turistas. Las cuentas administradoras están protegidas.</p>
+  return <section className="page usuarios-panel"><h1>Administración de cuentas</h1><p>Gestión de cuentas turistas. Las cuentas administradoras están protegidas.</p>
     <form onSubmit={e=>{e.preventDefault();setBusqueda(texto.trim());setPagina(1);setRevision(v=>v+1)}} className="usuarios-busqueda"><label>Buscar por correo<input value={texto} onChange={e=>setTexto(e.target.value)} maxLength={254}/></label><button type="submit" disabled={ocupado}>Buscar</button></form>
     {error&&<p role="alert" className="cuenta-error">{error} <button type="button" onClick={()=>setRevision(v=>v+1)}>Reintentar</button></p>}
     {mensaje&&<p role="status">{mensaje}</p>}{cargando&&<p role="status">Cargando cuentas…</p>}
