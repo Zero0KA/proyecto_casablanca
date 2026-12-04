@@ -61,3 +61,6 @@ respaldo_actualizacion_integral/
 tests/resultado-actualizacion.json
 tests/resultado-migracion.json
 tests/resultado-instalacion.json
+
+# Respaldo local de traducción
+.respaldo-idioma/

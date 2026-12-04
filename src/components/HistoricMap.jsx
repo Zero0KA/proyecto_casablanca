@@ -1,3 +1,4 @@
+import { useI18n } from "../hooks/useI18n.js"
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './HistoricMap.css'
@@ -25,6 +26,7 @@ function constrainBox(box, width, height) {
 }
 
 export default function HistoricMap({ route, selectedKey, onSelect, preview = false }) {
+  const { t, language } = useI18n()
   const { width, height, image } = route.illustration
   const [box, setBox] = useState({ x: 0, y: 0, width, height })
   const [showPath, setShowPath] = useState(true)
@@ -39,7 +41,8 @@ export default function HistoricMap({ route, selectedKey, onSelect, preview = fa
   const selected = route.stops.find(stop => stop.key === selectedKey) || route.stops[0]
   const selectedIndex = route.stops.findIndex(stop => stop.key === selected.key)
   const zoom = width / box.width
-  const imageUrl = `${import.meta.env.BASE_URL}${image}${imageRevision ? `?reintento=${imageRevision}` : ''}`
+  const localizedImage=language==='en'&&image==='maps/casco-historico.svg'?'maps/casco-historico.en.svg':image
+  const imageUrl = `${import.meta.env.BASE_URL}${localizedImage}${imageRevision ? `?reintento=${imageRevision}` : ''}`
   const pinScale = Math.max(1, Math.max(box.width / viewport.width, box.height / viewport.height) * .86)
 
   useEffect(() => {
@@ -124,39 +127,39 @@ export default function HistoricMap({ route, selectedKey, onSelect, preview = fa
 
   return <div className="historic-explorer">
     <div className="historic-map-column">
-      <div className="historic-map-bar"><span><i aria-hidden="true" /> {route.name}</span><label className="historic-path-toggle"><input type="checkbox" checked={showPath} onChange={event => setShowPath(event.target.checked)} /> Mostrar trazado</label></div>
+      <div className="historic-map-bar"><span><i aria-hidden="true" /> {route.name}</span><label className="historic-path-toggle"><input type="checkbox" checked={showPath} onChange={event => setShowPath(event.target.checked)} />{t(" Mostrar trazado")}</label></div>
       <div ref={stage} className={`historic-map-stage${dragging ? ' is-dragging' : ''}`}>
-        <svg className="historic-map-svg" viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`} tabIndex={0} role="group" aria-label={`Mapa ilustrado de ${route.name}. ${route.stops.length} paradas seleccionables.`} aria-describedby="historic-map-help" onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd} onKeyDown={keyboardMove}>
+        <svg className="historic-map-svg" viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`} tabIndex={0} role="group" aria-label={t('Mapa ilustrado de {name}. {count} paradas seleccionables.',{name:route.name,count:route.stops.length})} aria-describedby="historic-map-help" onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd} onKeyDown={keyboardMove}>
           <image key={imageRevision} href={imageUrl} x="0" y="0" width={width} height={height} aria-hidden="true" onError={() => setImageFailed(true)} onLoad={() => setImageFailed(false)} />
           {showPath && <g className="historic-walkway" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={route.path} stroke="#d2ae59" strokeWidth="24" /><path d={route.path} stroke="#eed591" strokeWidth="18" /><path d={route.path} stroke="#72523d" strokeWidth="2.3" strokeDasharray="5 8" /></g>}
           {showPath && <g aria-hidden="true" pointerEvents="none"><rect x="438" y="605" width="160" height="20" rx="3" fill="#eed591" /><text x="518" y="619" textAnchor="middle" fill="#596f70" fontFamily="Arial,sans-serif" fontSize="11" fontWeight="700" letterSpacing="1.1">CHACABUCO</text></g>}
-          {route.stops.map(stop => <g key={stop.key} data-map-stop={stop.key} className={`historic-stop-pin${selected.key === stop.key ? ' is-selected' : ''}`} transform={`translate(${stop.position.x} ${stop.position.y}) scale(${pinScale})`} role="button" tabIndex={0} aria-label={`Parada ${stop.order}: ${stop.name}`} aria-pressed={selected.key === stop.key} onClick={() => { if (!moved.current) revealStop(stop) }} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); revealStop(stop) } }}>
+          {route.stops.map(stop => <g key={stop.key} data-map-stop={stop.key} className={`historic-stop-pin${selected.key === stop.key ? ' is-selected' : ''}`} transform={`translate(${stop.position.x} ${stop.position.y}) scale(${pinScale})`} role="button" tabIndex={0} aria-label={t('Parada {order}: {name}',{order:stop.order,name:stop.name})} aria-pressed={selected.key === stop.key} onClick={() => { if (!moved.current) revealStop(stop) }} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); revealStop(stop) } }}>
             <title>{`${stop.order}. ${stop.name}`}</title><circle className="historic-stop-hit" r="29" /><circle className="historic-stop-halo" r="24" /><circle className="historic-stop-disc" r="16" /><text textAnchor="middle" dominantBaseline="central" y="1">{stop.order}</text>
           </g>)}
-          <g className="historic-start-label" transform="translate(862 180)" aria-hidden="true"><rect x="-34" y="-14" width="68" height="26" rx="13" /><text textAnchor="middle" y="3">INICIO</text></g>
+          <g className="historic-start-label" transform="translate(862 180)" aria-hidden="true"><rect x="-34" y="-14" width="68" height="26" rx="13" /><text textAnchor="middle" y="3">{t("INICIO")}</text></g>
         </svg>
-        <div className="historic-zoom" aria-label="Controles del mapa">
-          <button type="button" onClick={() => changeZoom(zoom + .35)} disabled={zoom >= 3.5} aria-label="Acercar mapa" title="Acercar">+</button>
-          <button type="button" onClick={() => changeZoom(zoom - .35)} disabled={zoom <= 1} aria-label="Alejar mapa" title="Alejar">−</button>
-          <button type="button" className="historic-reset" onClick={reset} aria-label="Ver mapa completo" title="Ver mapa completo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" /></svg></button>
+        <div className="historic-zoom" aria-label={t("Controles del mapa")}>
+          <button type="button" onClick={() => changeZoom(zoom + .35)} disabled={zoom >= 3.5} aria-label={t("Acercar mapa")} title={t("Acercar")}>+</button>
+          <button type="button" onClick={() => changeZoom(zoom - .35)} disabled={zoom <= 1} aria-label={t("Alejar mapa")} title={t("Alejar")}>−</button>
+          <button type="button" className="historic-reset" onClick={reset} aria-label={t("Ver mapa completo")} title={t("Ver mapa completo")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" /></svg></button>
         </div>
         <span className="historic-scale" aria-hidden="true">{Math.round(zoom * 100)} %</span>
-        {imageFailed && <div className="historic-image-error" role="alert"><p>No se pudo cargar la ilustración. Las paradas siguen disponibles en la lista.</p><button type="button" onClick={() => setImageRevision(value => value + 1)}>Reintentar</button></div>}
+        {imageFailed && <div className="historic-image-error" role="alert"><p>{t("No se pudo cargar la ilustración. Las paradas siguen disponibles en la lista.")}</p><button type="button" onClick={() => setImageRevision(value => value + 1)}>{t("Reintentar")}</button></div>}
       </div>
-      <div className="historic-map-caption"><div className="historic-legend"><span><i className="legend-start" aria-hidden="true" /> Inicio</span><span><i className="legend-stop" aria-hidden="true">1</i> Parada</span><span><i className="legend-path" aria-hidden="true" /> Recorrido</span></div><span>Mapa ilustrado · Sin escala</span></div>
-      <p id="historic-map-help" className="historic-map-help">Selecciona una parada para conocerla. Amplía y arrastra para explorar el mapa.<span className="sr-only"> Con el teclado: Tab para elegir paradas, Enter para seleccionarlas; sobre el mapa, más y menos para acercar y alejar, flechas para desplazarte e Inicio para volver a la vista completa.</span></p>
+      <div className="historic-map-caption"><div className="historic-legend"><span><i className="legend-start" aria-hidden="true" />{t('Inicio del recorrido')}</span><span><i className="legend-stop" aria-hidden="true">1</i>{t(" Parada")}</span><span><i className="legend-path" aria-hidden="true" />{t(" Recorrido")}</span></div><span>{t("Mapa ilustrado · Sin escala")}</span></div>
+      <p id="historic-map-help" className="historic-map-help">{t("Selecciona una parada para conocerla. Amplía y arrastra para explorar el mapa.")}<span className="sr-only">{t(" Con el teclado: Tab para elegir paradas, Enter para seleccionarlas; sobre el mapa, más y menos para acercar y alejar, flechas para desplazarte e Inicio para volver a la vista completa.")}</span></p>
     </div>
-    <aside className="historic-sidebar" aria-label={`Paradas de ${route.name}`}>
+    <aside className="historic-sidebar" aria-label={t('Paradas de {name}',{name:route.name})}>
       <section className="historic-selected" aria-labelledby="selected-stop-name">
-        <div className="historic-selected-top"><span className="historic-stop-position">PARADA {String(selected.order).padStart(2, '0')} <span>/ {route.stops.length}</span></span><LandmarkIcon symbol={selected.symbol} /></div>
-        <div className="historic-selected-copy" aria-live="polite" aria-atomic="true"><p className="historic-stop-kind">{selected.kind}</p><h2 id="selected-stop-name">{selected.name}</h2><p>{selected.description}</p></div>
-        {selected.attractionId && <Link className="historic-detail-link" to={withPreview(`/attractions/${selected.attractionId}`, preview)}>Conocer el lugar <span aria-hidden="true">↗</span></Link>}
-        <div className="historic-stop-navigation"><button type="button" disabled={selectedIndex === 0} onClick={() => revealStop(route.stops[selectedIndex - 1])}><span aria-hidden="true">←</span> Anterior</button><button type="button" disabled={selectedIndex === route.stops.length - 1} onClick={() => revealStop(route.stops[selectedIndex + 1])}>Siguiente <span aria-hidden="true">→</span></button></div>
+        <div className="historic-selected-top"><span className="historic-stop-position">{t("PARADA ")}{String(selected.order).padStart(2, '0')} <span>/ {route.stops.length}</span></span><LandmarkIcon symbol={selected.symbol} /></div>
+        <div className="historic-selected-copy" aria-live="polite" aria-atomic="true"><p className="historic-stop-kind">{t(selected.kind)}</p><h2 id="selected-stop-name">{selected.name}</h2><p>{selected.description}</p></div>
+        {selected.attractionId && <Link className="historic-detail-link" to={withPreview(`/attractions/${selected.attractionId}`, preview)}>{t("Conocer el lugar ")}<span aria-hidden="true">↗</span></Link>}
+        <div className="historic-stop-navigation"><button type="button" disabled={selectedIndex === 0} onClick={() => revealStop(route.stops[selectedIndex - 1])}><span aria-hidden="true">←</span>{t(" Anterior")}</button><button type="button" disabled={selectedIndex === route.stops.length - 1} onClick={() => revealStop(route.stops[selectedIndex + 1])}>{t("Siguiente ")}<span aria-hidden="true">→</span></button></div>
       </section>
-      <section className="historic-stop-list-section" aria-labelledby="historic-stops-title"><div className="historic-list-heading"><h2 id="historic-stops-title">Paradas del recorrido</h2><span>En orden</span></div>
+      <section className="historic-stop-list-section" aria-labelledby="historic-stops-title"><div className="historic-list-heading"><h2 id="historic-stops-title">{t("Paradas del recorrido")}</h2><span>{t("En orden")}</span></div>
         <ol className="historic-stop-list">{route.stops.map(stop => <li key={stop.key}><button type="button" aria-current={selected.key === stop.key ? 'location' : undefined} onClick={() => revealStop(stop)}><span className="historic-list-number">{stop.order}</span><span>{stop.name}</span><span className="historic-list-arrow" aria-hidden="true">↗</span></button></li>)}</ol>
       </section>
     </aside>
-    <div className="historic-route-footer"><span><strong>{route.name}</strong><span>Un recorrido por el centro de Casablanca</span></span></div>
+    <div className="historic-route-footer"><span><strong>{route.name}</strong><span>{t("Un recorrido por el centro de Casablanca")}</span></span></div>
   </div>
 }

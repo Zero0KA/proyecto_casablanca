@@ -1,6 +1,9 @@
+import { useI18n } from "./hooks/useI18n.js"
 import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import Header from './components/Header'
+import LanguageEffects from './components/LanguageEffects'
+import ConfirmationProvider from './components/ConfirmationProvider'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import Enotourism from './pages/Enotourism'
@@ -31,20 +34,26 @@ import './catalog.css'
 import './experiences.css'
 
 function ScrollToTop() {
+  const { t, language } = useI18n()
   const { pathname } = useLocation()
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-    const titles = { '/': 'Descubre Casablanca', '/attractions': 'Atractivos', '/routes': 'Rutas', '/map': 'Mapa', '/mapas': 'Mapas interactivos', '/mapas/casco-historico': 'Mapa del Casco Histórico', '/login': 'Iniciar sesión', '/register': 'Crear cuenta', '/enoturismo':'Enoturismo','/agenda':'Agenda','/profile': 'Mi cuenta', '/admin': 'Administración', '/admin/users': 'Cuentas', '/admin/categories': 'Categorías', '/admin/atractivos': 'Administrar atractivos', '/admin/rutas': 'Administrar rutas' }
-    document.title = `${titles[pathname] || 'Explora Casablanca'} · Casablanca Turismo`
   }, [pathname])
+
+  useEffect(() => {
+    const titles = { '/': 'Descubre Casablanca', '/attractions': 'Atractivos', '/routes': 'Rutas', '/map': 'Mapa', '/mapas': 'Mapas interactivos', '/mapas/casco-historico': 'Mapa del Casco Histórico', '/login': 'Iniciar sesión', '/register': 'Crear cuenta', '/enoturismo':'Enoturismo','/agenda':'Agenda','/profile': 'Mi cuenta', '/admin': 'Administración', '/admin/users': 'Cuentas', '/admin/categories': 'Categorías', '/admin/atractivos': 'Administrar atractivos', '/admin/rutas': 'Administrar rutas' }
+    document.title = `${t(titles[pathname] || 'Explora Casablanca')} · ${t('Casablanca Turismo')}`
+  }, [pathname, language, t])
 
   return null
 }
 
 function App() {
+  const { t } = useI18n()
   return (
-    <SessionProvider><div className="app">
+    <SessionProvider><ConfirmationProvider><div className="app">
+      <LanguageEffects />
       <ScrollToTop />
       <Header />
       <main className="app-main" id="contenido" tabIndex={-1}>
@@ -75,12 +84,12 @@ function App() {
           <Route path="/admin/rutas/:id/paradas" element={<RequireSession admin><AdminStops /></RequireSession>} />
           <Route path="/routes/catalogo/:id" element={<CatalogRoute />} />
           <Route path="/routes/:id" element={<StartRoute key="detalle" />} />
-          <Route path="*" element={<section className="page"><h1>Página no encontrada</h1><p>Usa la navegación para volver a los lugares y rutas de Casablanca.</p></section>} />
+          <Route path="*" element={<section className="page"><h1>{t("Página no encontrada")}</h1><p>{t("Usa la navegación para volver a los lugares y rutas de Casablanca.")}</p></section>} />
           <Route path="/routes/:id/start" element={<RequireSession><StartRoute key="iniciar" start /></RequireSession>} />
         </Routes>
       </main>
       <Footer />
-    </div></SessionProvider>
+    </div></ConfirmationProvider></SessionProvider>
   )
 }
 

@@ -1,0 +1,228 @@
+{
+  "fecha": "2026-12-03",
+  "alcance": "Traducción de interfaz; sin cambios de BD, permisos ni API",
+  "entorno": {
+    "node": "24.22.3",
+    "sistema": "Linux",
+    "selector_grafico_windows_verificado": false
+  },
+  "compilacion": {
+    "correcto": true
+  },
+  "eslint": {
+    "correcto": true
+  },
+  "unitarias": {
+    "total": 132,
+    "correctas": 132,
+    "fallos": 0,
+    "idiomas": 14
+  },
+  "renderizado": {
+    "metodo": "renderizado SSR con fixtures de idioma y sesión, sin API ni PostgreSQL",
+    "correctos": 28,
+    "fallos": 0,
+    "casos": [
+      {
+        "idioma": "es",
+        "caso": "Navegación administrativa",
+        "correcto": true
+      },
+      {
+        "idioma": "es",
+        "caso": "Categorías e iconos",
+        "correcto": true
+      },
+      {
+        "idioma": "es",
+        "caso": "Administración de atractivos",
+        "correcto": true
+      },
+      {
+        "idioma": "es",
+        "caso": "Administración de rutas",
+        "correcto": true
+      },
+      {
+        "idioma": "es",
+        "caso": "Administración de paradas",
+        "correcto": true
+      },
+      {
+        "idioma": "es",
+        "caso": "Campos bilingües y coordenadas",
+        "correcto": true
+      },
+      {
+        "idioma": "es",
+        "caso": "Información práctica y cierres",
+        "correcto": true
+      },
+      {
+        "idioma": "es",
+        "caso": "Administración de agenda",
+        "correcto": true
+      },
+      {
+        "idioma": "es",
+        "caso": "Administración de servicios",
+        "correcto": true
+      },
+      {
+        "idioma": "es",
+        "caso": "Administración de cuentas",
+        "correcto": true
+      },
+      {
+        "idioma": "es",
+        "caso": "Perfil",
+        "correcto": true
+      },
+      {
+        "idioma": "es",
+        "caso": "Inicio de sesión",
+        "correcto": true
+      },
+      {
+        "idioma": "es",
+        "caso": "Mapa ilustrado y ayudas",
+        "correcto": true
+      },
+      {
+        "idioma": "es",
+        "caso": "Confirmación de acciones",
+        "correcto": true
+      },
+      {
+        "idioma": "en",
+        "caso": "Navegación administrativa",
+        "correcto": true
+      },
+      {
+        "idioma": "en",
+        "caso": "Categorías e iconos",
+        "correcto": true
+      },
+      {
+        "idioma": "en",
+        "caso": "Administración de atractivos",
+        "correcto": true
+      },
+      {
+        "idioma": "en",
+        "caso": "Administración de rutas",
+        "correcto": true
+      },
+      {
+        "idioma": "en",
+        "caso": "Administración de paradas",
+        "correcto": true
+      },
+      {
+        "idioma": "en",
+        "caso": "Campos bilingües y coordenadas",
+        "correcto": true
+      },
+      {
+        "idioma": "en",
+        "caso": "Información práctica y cierres",
+        "correcto": true
+      },
+      {
+        "idioma": "en",
+        "caso": "Administración de agenda",
+        "correcto": true
+      },
+      {
+        "idioma": "en",
+        "caso": "Administración de servicios",
+        "correcto": true
+      },
+      {
+        "idioma": "en",
+        "caso": "Administración de cuentas",
+        "correcto": true
+      },
+      {
+        "idioma": "en",
+        "caso": "Perfil",
+        "correcto": true
+      },
+      {
+        "idioma": "en",
+        "caso": "Inicio de sesión",
+        "correcto": true
+      },
+      {
+        "idioma": "en",
+        "caso": "Mapa ilustrado y ayudas",
+        "correcto": true
+      },
+      {
+        "idioma": "en",
+        "caso": "Confirmación de acciones",
+        "correcto": true
+      }
+    ]
+  },
+  "aplicador": {
+    "entorno": "Linux; motor Node, sin PostgreSQL ni GUI Windows",
+    "correctos": 8,
+    "fallos": 0,
+    "casos": [
+      {
+        "caso": "Aplicación con respaldo y conservación de configuración, Git, dependencias y API pública",
+        "correcto": true
+      },
+      {
+        "caso": "Repetición sin nuevos cambios ni respaldos",
+        "correcto": true
+      },
+      {
+        "caso": "Conflicto detectado antes de modificar archivos",
+        "correcto": true
+      },
+      {
+        "caso": "Rechazo de copia del paquete y carpeta incorrecta",
+        "correcto": true
+      },
+      {
+        "caso": "Rechazo de enlace simbólico roto sin modificar el proyecto",
+        "correcto": true
+      },
+      {
+        "caso": "Compatibilidad con el lanzador previo y conservación de su corrección",
+        "correcto": true
+      },
+      {
+        "caso": "Reversión de archivos existentes y nuevos ante fallo durante la copia",
+        "correcto": true
+      },
+      {
+        "caso": "Rechazo de rutas privadas, configuración pública y escape del directorio",
+        "correcto": true
+      }
+    ]
+  },
+  "navegador": {
+    "verificado": [
+      "Cambio Español a English en navegación e inicio",
+      "Título de página y pie de página",
+      "Formulario de acceso",
+      "Errores de conexión en el idioma seleccionado",
+      "Validación de campo obligatorio en ambos idiomas",
+      "Persistencia de English después de recargar",
+      "Menú Museum / Wine tourism / Events"
+    ],
+    "api_disponible": false,
+    "error_observado": "502 en las peticiones de sesión y catálogo del entorno de vista previa",
+    "sesion_real_postgresql_verificada": false,
+    "credenciales_personales_utilizadas": false
+  },
+  "conservacion": {
+    "version_api": "2026-11-30",
+    "migracion_sql_requerida": false,
+    "autopublicacion": false,
+    "secretos_en_paquete": false
+  }
+}

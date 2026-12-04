@@ -1,0 +1,5 @@
+.confirmation-dialog{width:min(90vw,30rem);max-width:calc(100vw - 2rem);padding:1.5rem;border:1px solid #ced5bc;border-radius:1rem;background:#fffdf6;color:#243f32;box-shadow:0 1rem 4rem #17312740}
+.confirmation-dialog::backdrop{background:#122b2470}
+.confirmation-dialog h2{margin:0 0 .75rem;font-size:1.5rem}
+.confirmation-dialog p{margin:0 0 1.5rem;line-height:1.6;overflow-wrap:anywhere}
+.confirmation-actions{display:flex;justify-content:flex-end;gap:.75rem;flex-wrap:wrap}

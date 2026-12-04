@@ -1,9 +1,11 @@
+import { useI18n } from "../hooks/useI18n.js"
 import { fetchApi } from '../components/demoTransport'
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { API, useSession } from '../components/SessionContext'
 
 export default function Login() {
+  const { t, message } = useI18n()
   const { aceptarSesion } = useSession()
   const location = useLocation()
   const [email, setEmail] = useState('')
@@ -67,17 +69,15 @@ export default function Login() {
 
   return (
     <section className="cuenta-panel">
-      <p className="page-eyebrow">Bienvenido a Casablanca</p>
-      <h1>Iniciar sesión</h1>
+      <p className="page-eyebrow">{t("Bienvenido a Casablanca")}</p>
+      <h1>{t("Iniciar sesión")}</h1>
 
 
-      {error && <p className="cuenta-error" role="alert">{error}</p>}
+      {error && <p className="cuenta-error" role="alert">{message(error)}</p>}
 
       <form onSubmit={entrar}>
         <fieldset disabled={ocupado}>
-          <label>
-            Correo
-            <input
+          <label>{t("Correo")}<input
               type="email"
               value={email}
               onChange={(evento) => setEmail(evento.target.value)}
@@ -86,9 +86,7 @@ export default function Login() {
               autoComplete="username"
             />
           </label>
-          <label>
-            Contraseña
-            <input
+          <label>{t("Contraseña")}<input
               type="password"
               value={password}
               onChange={(evento) => setPassword(evento.target.value)}
@@ -98,15 +96,15 @@ export default function Login() {
             />
           </label>
           <button type="submit">
-            {ocupado ? 'Comprobando…' : 'Entrar'}
+            {ocupado ? t("Comprobando…") : t("Entrar")}
           </button>
         </fieldset>
       </form>
 
       <p>
-        <Link to="/register">Crear una cuenta</Link>
+        <Link to="/register">{t("Crear una cuenta")}</Link>
         {' · '}
-        <Link to="/">Inicio</Link>
+        <Link to="/">{t("Inicio")}</Link>
       </p>
     </section>
   )

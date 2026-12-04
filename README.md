@@ -17,3 +17,6 @@ La actualización del 30/11/2026 incorpora contenido patrimonial bilingüe, muse
 - [Pruebas](docs/RESULTADOS_ACTUALIZACION_2026_11_30.md).
 
 `iniciar-demo.cmd` abre la prueba local. `verificar-proyecto.cmd` comprueba el código sin modificar la BD. La publicación utiliza el repositorio Git, un commit y push previos e `iniciar-publicacion.cmd`. El archivo privado `backend/.env` no se incluye en la entrega.
+
+
+La corrección de idiomas del 03/12/2026 amplía el selector a la interfaz y mantiene los datos y permisos existentes. Consulte [la documentación de traducción](docs/TRADUCCION_2026_12_03.md).

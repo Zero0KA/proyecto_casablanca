@@ -1,3 +1,4 @@
+import { useI18n } from "../hooks/useI18n.js"
 import { startTransition, useCallback, useEffect, useRef, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { SessionContext, apiFetch, useSession } from './SessionContext'
@@ -42,9 +43,10 @@ export function SessionProvider({ children }) {
   return <SessionContext.Provider value={{usuario,cargando,error,refrescar,salir,aceptarSesion}}>{children}</SessionContext.Provider>
 }
 export function RequireSession({children,admin=false}){
+  const { t, message } = useI18n()
   const {usuario,cargando,error,refrescar}=useSession();const location=useLocation()
-  if(cargando)return <section className="page"><p role="status">Comprobando sesión…</p></section>
-  if(error)return <section className="page"><p role="alert">{error}</p><button className="btn btn-primary" type="button" onClick={refrescar}>Reintentar</button></section>
+  if(cargando)return <section className="page"><p role="status">{t("Comprobando sesión…")}</p></section>
+  if(error)return <section className="page"><p role="alert">{message(error)}</p><button className="btn btn-primary" type="button" onClick={refrescar}>{t("Reintentar")}</button></section>
   if(!usuario)return <Navigate to="/login" replace state={{from:location.pathname+location.search}}/>
   if(admin&&usuario.administrador!==true)return <Navigate to="/profile" replace/>
   return children
@@ -52,8 +54,9 @@ export function RequireSession({children,admin=false}){
 
 // Las cuentas con sesión no necesitan volver a los formularios de acceso.
 export function GuestOnly({ children }) {
+  const { t } = useI18n()
   const { usuario, cargando } = useSession()
-  if (cargando) return <section className="page"><p role="status">Comprobando sesión…</p></section>
+  if (cargando) return <section className="page"><p role="status">{t("Comprobando sesión…")}</p></section>
   if (usuario) return <Navigate to={usuario.administrador === true ? '/admin' : '/profile'} replace />
   return children
 }
