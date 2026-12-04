@@ -64,3 +64,7 @@ tests/resultado-instalacion.json
 
 # Respaldo local de traducción
 .respaldo-idioma/
+
+# Configuración local del proveedor de publicación
+.publicacion.local.json
+.respaldo-publicacion/

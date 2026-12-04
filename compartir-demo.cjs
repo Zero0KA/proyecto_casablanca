@@ -5,6 +5,7 @@ const net = require('node:net');
 const { spawn, spawnSync } = require('node:child_process');
 const { randomUUID } = require('node:crypto');
 const { acquirePublicLock } = require('./backend/publicacion-lock.cjs');
+const { readSettings, openTunnel, expectedHealth } = require('./backend/publicacion-tunel.cjs');
 
 const ROOT = __dirname;
 const REPO = 'Zero0KA/proyecto_casablanca';
@@ -13,6 +14,7 @@ const CONFIG = 'public/demo-api.json';
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 let api, tunel, cerrado = false, terminando = false;
 let releasePublicLock;
+let publicationId, settings;
 
 function command(exe, args, visible = false) {
   const r = spawnSync(exe, args, { cwd: ROOT, encoding: 'utf8', stdio: visible ? 'inherit' : 'pipe', windowsHide: true });
@@ -45,41 +47,34 @@ async function dbReady() {
     if (api.exitCode !== null || cerrado) throw new Error('La API se detuvo antes de estar lista.');
     try {
       const r = await fetch('http://127.0.0.1:3001/api/publico/estado', { signal: AbortSignal.timeout(3000) });
-      if (r.ok && (await r.json()).conectado === true) return;
+      if (r.ok && expectedHealth(await r.json(), publicationId)) return;
     } catch { /* Espera la primera conexión local. */ }
     await sleep(1000);
   }
   throw new Error('No se pudo conectar con PostgreSQL. Comprueba el servicio y backend/.env.');
 }
 function quickTunnel() {
-  return new Promise((resolve, reject) => {
-    let found = false, buffer = '';
-    const timeout = setTimeout(() => { if (!found) reject(new Error('Cloudflare no entregó una dirección en 90 segundos. Comprueba Internet.')); }, 90000);
-    tunel = spawn('cloudflared', ['tunnel', '--url', 'http://127.0.0.1:3001'], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
-    function read(chunk) {
-      buffer = (buffer + chunk.toString()).slice(-12000);
-      const match = buffer.match(/https:\/\/[a-z0-9-]+\.trycloudflare\.com/);
-      if (match && !found) { found = true; clearTimeout(timeout); resolve(match[0]); }
-    }
-    tunel.stdout.on('data', read); tunel.stderr.on('data', read);
-    tunel.once('error', () => { clearTimeout(timeout); reject(new Error('No se pudo ejecutar cloudflared. Reabre la terminal y verifica cloudflared --version.')); });
-    tunel.once('exit', () => {
-      clearTimeout(timeout);
-      if (!found) reject(new Error('El túnel se cerró antes de entregar un enlace. Si tienes configuración propia de Cloudflare, revisa su compatibilidad con Quick Tunnels.'));
-      else if (!terminando) { console.error('El túnel se cerró. La presentación dejó de estar conectada.'); process.exitCode = 1; stop(); }
-    });
+  const handle = openTunnel(settings, {
+    cwd: ROOT,
+    onUnexpectedExit(error) {
+      if (!terminando) { console.error(error.message); process.exitCode = 1; stop(); }
+    },
   });
+  tunel = handle.child;
+  return handle.ready;
 }
 async function externalReady(origin) {
   for (let i = 0; i < 30; i++) {
     if (cerrado) throw new Error('Se detuvo el lanzador.');
     try {
-      const r = await fetch(origin + '/api/publico/estado', { headers: { Origin: 'https://zero0ka.github.io' }, signal: AbortSignal.timeout(4000) });
-      if (r.ok && r.headers.get('access-control-allow-origin') === 'https://zero0ka.github.io' && (await r.json()).conectado === true) return;
+      const headers = { Origin: 'https://zero0ka.github.io' };
+      if (settings.proveedor === 'ngrok') headers['ngrok-skip-browser-warning'] = '1';
+      const r = await fetch(origin + '/api/publico/estado', { headers, redirect: 'error', signal: AbortSignal.timeout(4000) });
+      if (r.ok && r.headers.get('access-control-allow-origin') === 'https://zero0ka.github.io' && expectedHealth(await r.json(), publicationId)) return;
     } catch { /* DNS y conexión del túnel pueden tardar. */ }
     await sleep(1000);
   }
-  throw new Error('El túnel no respondió públicamente. No se actualizó GitHub.');
+  throw new Error('El enlace público no llegó a la API de esta ejecución. Comprueba que el túnel dirige a http://127.0.0.1:3001 y que la dirección configurada es correcta. No se actualizó GitHub.');
 }
 async function waitPages(config) {
   for (let i = 0; i < 100; i++) {
@@ -103,7 +98,8 @@ function openBrowser(url) {
   }
 }
 async function main() {
-  command('cloudflared', ['--version']);
+  settings = readSettings(ROOT);
+  if (settings.proveedor !== 'externo') command(settings.proveedor === 'ngrok' ? 'ngrok' : 'cloudflared', ['--version']);
   command('gh', ['auth', 'status']);
   mainBranch();
   command('git', ['fetch', 'origin', 'main']);
@@ -112,15 +108,16 @@ async function main() {
   if (!fs.existsSync(path.join(ROOT, 'backend', 'node_modules', 'pg'))) throw new Error('Faltan dependencias del backend. Ejecuta npm.cmd ci dentro de backend una vez.');
   takeLock();
   await freePort();
+  publicationId = randomUUID();
   console.log('Iniciando API para GitHub Pages...');
-  api = spawn(process.execPath, ['server.cjs'], { cwd: path.join(ROOT, 'backend'), env: { ...process.env, CASABLANCA_PUBLICO: 'true', PORT: '3001' }, stdio: ['ignore', 'inherit', 'inherit'], windowsHide: true });
+  api = spawn(process.execPath, ['server.cjs'], { cwd: path.join(ROOT, 'backend'), env: { ...process.env, CASABLANCA_PUBLICO: 'true', CASABLANCA_PUBLICACION_ID: publicationId, CASABLANCA_TUNEL_PROVEEDOR: settings.proveedor, PORT: '3001' }, stdio: ['ignore', 'inherit', 'inherit'], windowsHide: true });
   api.once('error', () => { console.error('No se pudo iniciar Node para la API.'); process.exitCode = 1; stop(); });
   api.once('exit', () => { if (!terminando) { console.error('La API se cerró. La presentación dejó de estar conectada.'); process.exitCode = 1; stop(); } });
   await dbReady();
-  console.log('Abriendo túnel temporal...');
+  console.log(settings.proveedor === 'cloudflare' ? 'Abriendo túnel temporal de Cloudflare...' : settings.proveedor === 'ngrok' ? 'Abriendo túnel de ngrok con la cuenta configurada...' : 'Comprobando el túnel HTTPS externo ya abierto...');
   const origin = await quickTunnel();
   await externalReady(origin);
-  const config = { activo: true, api_url: origin + '/api', publicacion_id: randomUUID(), actualizado_en: new Date().toISOString() };
+  const config = { activo: true, api_url: origin + '/api', publicacion_id: publicationId, actualizado_en: new Date().toISOString() };
   fs.writeFileSync(path.join(ROOT, CONFIG), JSON.stringify(config, null, 2) + '\n');
   command('git', ['add', '--', CONFIG]);
   // Revisa nuevamente que el commit solo contenga la dirección pública.
@@ -130,10 +127,12 @@ async function main() {
   await waitPages(config);
   console.log('\nLISTO: ' + PAGES);
   console.log('Comparte ese enlace habitual. Mantén esta ventana y PostgreSQL activos.');
-  console.log('Ctrl+C detiene la API y el túnel. No elimina registros ni cambia roles.');
+  console.log(settings.proveedor === 'externo' ? 'Ctrl+C detiene la API. El túnel externo se detiene desde su propia ventana.' : 'Ctrl+C detiene la API y el túnel. No elimina registros ni cambia roles.');
   openBrowser(PAGES);
 }
-process.once('SIGINT', () => { console.log('\nDeteniendo presentación...'); stop(); });
-process.once('SIGTERM', stop);
-process.once('exit', stop);
-main().catch(error => { console.error('\n' + error.message); process.exitCode = 1; stop(); });
+if (require.main === module) {
+  process.once('SIGINT', () => { console.log('\nDeteniendo presentación...'); stop(); });
+  process.once('SIGTERM', stop);
+  process.once('exit', stop);
+  main().catch(error => { if (!terminando) { console.error('\n' + error.message); process.exitCode = 1; } stop(); });
+}

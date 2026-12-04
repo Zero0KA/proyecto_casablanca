@@ -1,0 +1,34 @@
+{
+  "fecha": "2026-12-04",
+  "base": "casa.zip / Casablanca/casablanca_publicacion",
+  "entorno": {
+    "os": "Linux",
+    "node": "24.22.3",
+    "vite": "8.3.8"
+  },
+  "pruebas_unitarias_y_flujo": {
+    "correctas": 161,
+    "fallos": 0,
+    "omitidas_linux": 0
+  },
+  "renderizados_idiomas": {
+    "correctos": 28,
+    "fallos": 0,
+    "metodo": "SSR con fixtures; sin API ni PostgreSQL"
+  },
+  "aplicador": {
+    "correctos": 9,
+    "fallos": 0
+  },
+  "lint": "correcto",
+  "build": "correcto",
+  "sql_ejecutado": false,
+  "cuenta_externa_creada": false,
+  "tunel_real_iniciado": false,
+  "publicado_en_github": false,
+  "aceptacion_pendiente": [
+    "CMD y selector nativos en Windows",
+    "autenticación y túnel real de la cuenta seleccionada",
+    "funcionamiento desde GitHub Pages en el equipo de destino"
+  ]
+}

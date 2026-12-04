@@ -1,3 +1,6 @@
+import publicApiPolicy from '../data/publicApiPolicy.json'
+import { publicApiDestination } from '../services/publicApiPolicy'
+
 // El enlace público de la API es configuración; nunca contiene credenciales.
 const BASE = import.meta.env.BASE_URL
 const API_LOCAL = `${BASE}api`
@@ -22,12 +25,11 @@ async function destino() {
       if (datos.activo !== true || typeof datos.api_url !== 'string') {
         throw new Error('El servicio no está disponible. Intenta nuevamente más tarde.')
       }
-      const url = new URL(datos.api_url)
-      if (url.protocol !== 'https:' || !/^[a-z0-9-]+\.trycloudflare\.com$/.test(url.hostname) ||
-          url.port || url.username || url.password || url.pathname !== '/api' || url.search || url.hash) {
+      const destination = publicApiDestination(datos.api_url, publicApiPolicy)
+      if (!destination) {
         throw new Error('No se pudo establecer la conexión con el servicio.')
       }
-      configuracion = { api: url.href, remoto: true, leida: Date.now() }
+      configuracion = { ...destination, leida: Date.now() }
       return configuracion
     })().finally(() => { pendiente = null })
   }
@@ -57,6 +59,7 @@ export async function fetchApi(url, opciones = {}) {
   if (ruta === null || ruta.includes('\\') || ruta.includes('#')) throw new Error('No se pudo completar la solicitud.')
   const config = await destino()
   const headers = new Headers(opciones.headers)
+  if (config.ngrok) headers.set('ngrok-skip-browser-warning', '1')
   const anterior = config.remoto ? leer(config.api) : null
   if (config.remoto && anterior) headers.set('Authorization', `Bearer ${anterior}`)
   const respuesta = await fetch(config.api + ruta, {
