@@ -15,6 +15,8 @@ async function publicationCase(mode) {
   for (const name of ['compartir-demo.cjs', 'configurar-publicacion.cjs', 'backend/publicacion-lock.cjs', 'backend/publicacion-tunel.cjs', 'src/data/publicApiPolicy.json']) {
     const target = path.join(root, name); fs.mkdirSync(path.dirname(target), { recursive: true }); fs.copyFileSync(path.join(sourceRoot, name), target)
   }
+  // Cada escenario usa su propia política; no hereda el dominio real configurado en el proyecto.
+  fs.writeFileSync(path.join(root, 'src/data/publicApiPolicy.json'), JSON.stringify({ proveedor: null, origen: null }))
   fs.writeFileSync(path.join(root, 'package.json'), JSON.stringify({ name: 'proyecto_casablanca' }))
   fs.writeFileSync(path.join(root, 'backend/.env'), 'FIXTURE_ONLY=sin_credenciales\n')
   fs.mkdirSync(path.join(root, 'backend/node_modules/pg'), { recursive: true })
