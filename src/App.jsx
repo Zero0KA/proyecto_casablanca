@@ -42,7 +42,7 @@ function ScrollToTop() {
   }, [pathname])
 
   useEffect(() => {
-    const titles = { '/': 'Descubre Casablanca', '/attractions': 'Atractivos', '/routes': 'Rutas', '/map': 'Mapa', '/mapas': 'Mapas interactivos', '/mapas/casco-historico': 'Mapa del Casco Histórico', '/login': 'Iniciar sesión', '/register': 'Crear cuenta', '/enoturismo':'Enoturismo','/agenda':'Agenda','/profile': 'Mi cuenta', '/admin': 'Administración', '/admin/users': 'Cuentas', '/admin/categories': 'Categorías', '/admin/atractivos': 'Administrar atractivos', '/admin/rutas': 'Administrar rutas' }
+    const titles = { '/': 'Descubre Casablanca', '/attractions': 'Atractivos', '/routes': 'Rutas', '/map': 'Mapa', '/mapas': 'Mapas interactivos', '/mapas/casco-historico': 'Mapa del Casco Histórico', '/login': 'Iniciar sesión', '/register': 'Crear cuenta', '/enoturismo':'Enoturismo','/agenda':'Eventos','/profile': 'Mi cuenta', '/admin': 'Administración', '/admin/agenda': 'Agenda', '/admin/users': 'Cuentas', '/admin/categories': 'Categorías', '/admin/atractivos': 'Administrar atractivos', '/admin/rutas': 'Administrar rutas' }
     document.title = `${t(titles[pathname] || 'Explora Casablanca')} · ${t('Casablanca Turismo')}`
   }, [pathname, language, t])
 

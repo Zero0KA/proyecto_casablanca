@@ -19,7 +19,7 @@ for(const language of ['es','en']){
    return renderToStaticMarkup(h(SessionContext.Provider,{value:context},h(MemoryRouter,{initialEntries:[route]},h(Routes,null,h(Route,{path:pattern,element:h(Component,props)})))))
   }
   function check(name,html,expected){for(const text of expected)assert.ok(html.includes(text),`${language}: ${name}: falta ${text}`);results.push({idioma:language,caso:name,correcto:true})}
-  check('Navegación administrativa',await render('/src/components/AdminNav.jsx'),language==='en'?['Attractions','Routes and stops','Categories','Events','Nearby services','Accounts']:['Atractivos','Rutas y paradas','Categorías','Agenda','Servicios cercanos','Cuentas'])
+  check('Navegación administrativa',await render('/src/components/AdminNav.jsx'),language==='en'?['Attractions','Routes and stops','Categories','Schedule','Nearby services','Accounts']:['Atractivos','Rutas y paradas','Categorías','Agenda','Servicios cercanos','Cuentas'])
   check('Categorías e iconos',await render('/src/pages/Categories.jsx'),language==='en'?['Manage categories','Category name','Museum','Photography','Preview']:['Administrar categorías','Nombre de la categoría','Museo','Fotografía','Vista previa'])
   check('Administración de atractivos',await render('/src/pages/AdminContent.jsx',{kind:'atractivo'}),language==='en'?['Manage attractions','Create attraction','Add initial catalogue']:['Administrar atractivos','Crear atractivo','Agregar catálogo inicial'])
   check('Administración de rutas',await render('/src/pages/AdminContent.jsx',{kind:'ruta'}),language==='en'?['Manage routes','Create route']:['Administrar rutas','Crear ruta'])
@@ -31,7 +31,7 @@ for(const language of ['es','en']){
   assert.ok(fields.includes('value="Nombre propio"'));assert.ok(fields.includes('value="Custom name"'))
   const visit={tema:'general',direccion:'',web_url:'',textos:{es:{historia:'',visita:'',horario:'',narracion:'',audio_url:''},en:{historia:'',visita:'',horario:'',narracion:'',audio_url:''}},guia:[],fuentes:[],aviso:{es:{texto:''},en:{texto:''}},cierre_desde:null,cierre_hasta:null,tipo_aviso:'informacion'}
   check('Información práctica y cierres',await render('/src/components/VisitFields.jsx',{value:visit,onChange:()=>{}}),language==='en'?['Visitor information','Notices and temporary closures','Published opening times','Narration text','Add theme']:['Información de visita','Avisos y cierres temporales','Horario informado','Relato para escuchar','Añadir tema'])
-  check('Administración de agenda',await render('/src/pages/AdminExperience.jsx',{kind:'eventos'}),language==='en'?['Events','Create event','Confirmed activities']:['Agenda','Crear evento','Actividades confirmadas'])
+  check('Administración de agenda',await render('/src/pages/AdminExperience.jsx',{kind:'eventos'}),language==='en'?['Schedule','Create event','Confirmed activities']:['Agenda','Crear evento','Actividades confirmadas'])
   check('Administración de servicios',await render('/src/pages/AdminExperience.jsx',{kind:'servicios'}),language==='en'?['Nearby services','Create service']:['Servicios cercanos','Crear servicio'])
   check('Administración de cuentas',await render('/src/pages/Users.jsx'),language==='en'?['Account management','Search by email','Loading accounts']:['Administración de cuentas','Buscar por correo','Cargando cuentas'])
   check('Perfil',await render('/src/pages/Profile.jsx'),language==='en'?['Administrator account','My journeys','Previous','Next']:['Cuenta administradora','Mis recorridos','Anterior','Siguiente'])
